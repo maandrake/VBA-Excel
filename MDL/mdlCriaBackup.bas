@@ -2,50 +2,29 @@ Attribute VB_Name = "mdlCriaBackup"
 Option Explicit
 
 Sub SaveWorkbookBackup()
+    Dim workbook As Workbook
+    Dim extensionStart As Long
+    Dim backupFileName As String
 
-Dim AWB As Workbook, BackupFileName As String, i As Long, ok As Boolean
+    On Error GoTo BackupFailed
+    Set workbook = ActiveWorkbook
 
-On Error GoTo NotAbleToSave
-    
-Set AWB = ActiveWorkbook
-
-'Atribuir o caminho completo, incluindo o nome do arquivo, ‡ vari·vel BackupFileName
-BackupFileName = AWB.FullName
-
-'Verificando se o arquivo est· salvo
-'Se o arquivo n„o estiver salvo, solicitar o salvamento
-If AWB.path = "" Then
-    'Exibindo a caixa de di·logo Salvar como para salvar o arquivo
-    Application.Dialogs(xlDialogSaveAs).Show
-Else
-    
-    'Removendo a extens„o do nome do arquivo
-    i = 0
-    While InStr(i + 1, BackupFileName, ".") > 0
-    'Encontre a extens„o do arquivo
-        i = InStr(i + 1, BackupFileName, ".")
-    Wend
-    
-    If i > 0 Then BackupFileName = Left(BackupFileName, i - 1)
-    
-    'Adicionando a extens„o ".bak" ao nome do arquivo de backup
-    BackupFileName = BackupFileName & ".bak"
-    ok = False
-    
-    With AWB
-        .Save
-        'Criando o backup do arquivo
-        .SaveCopyAs BackupFileName
-        ok = True
-    End With
-End If
-
-NotAbleToSave:
-'CÛdigo para tratamento de erros
-    Set AWB = Nothing
-    If Not ok Then
-        MsgBox "CÛpia de backup n„o salva!", vbExclamation, ThisWorkbook.Name
+    If workbook Is Nothing Then Exit Sub
+    If Len(workbook.Path) = 0 Then
+        If Not Application.Dialogs(xlDialogSaveAs).Show Then Exit Sub
+        If Len(workbook.Path) = 0 Then GoTo BackupFailed
+    Else
+        workbook.Save
     End If
+
+    backupFileName = workbook.Name
+    extensionStart = InStrRev(backupFileName, ".")
+    If extensionStart > 0 Then backupFileName = Left$(backupFileName, extensionStart - 1)
+    workbook.SaveCopyAs Left$(workbook.FullName, Len(workbook.FullName) - Len(workbook.Name)) & backupFileName & ".bak"
+    Exit Sub
+
+BackupFailed:
+    MsgBox "C√≥pia de backup n√£o salva!", vbExclamation, ThisWorkbook.Name
 End Sub
 
 Sub SaveWorkbookBackupToFloppy()
@@ -58,20 +37,20 @@ On Error GoTo NotAbleToSave
 'Especifique o caminho da unidade para fazer o backup
 DriveName = "D:\"
 
-'Inicializando as vari·veis
+'Inicializando as vari√°veis
 Set AWB = ActiveWorkbook
 BackupFileName = AWB.Name
 ok = False
 
-'Verificando se o arquivo est· salvo
-'Se o arquivo n„o estiver salvo, solicitar o salvamento
+'Verificando se o arquivo est√° salvo
+'Se o arquivo n√£o estiver salvo, solicitar o salvamento
 If AWB.path = "" Then
-    'Exibindo a caixa de di·logo Salvar como para salvar o arquivo
+    'Exibindo a caixa de di√°logo Salvar como para salvar o arquivo
     Application.Dialogs(xlDialogSaveAs).Show
 Else
-    ' Nunca apaga o backup anterior antes de tentar gravar a nova cÛpia.
+    ' Nunca apaga o backup anterior antes de tentar gravar a nova c√≥pia.
     If StrComp(AWB.FullName, DriveName & BackupFileName, vbTextCompare) = 0 Then
-        Err.Raise vbObjectError + 525, , "O destino do backup È o prÛprio arquivo aberto."
+        Err.Raise vbObjectError + 525, , "O destino do backup √© o pr√≥prio arquivo aberto."
     End If
     With AWB
         .Save
@@ -82,11 +61,11 @@ Else
 End If
 
 NotAbleToSave:
-'CÛdigo para tratamento de erros
+'C√≥digo para tratamento de erros
     Set AWB = Nothing
     
     If Not ok Then
-        MsgBox "CÛpia de backup n„o salva!", vbExclamation, ThisWorkbook.Name
+        MsgBox "C√≥pia de backup n√£o salva!", vbExclamation, ThisWorkbook.Name
     End If
 End Sub
 
