@@ -381,26 +381,19 @@ Private Sub CommandButtonFechar_Click()
 End Sub
 
 Private Sub CommandButtonSalvarTudo_Click()
-
     LabelStatus = "Deseja iniciar o Backup?"
-    
-    Range("u1") = Range("u1") + 1
-    Dim msg, Style, Title, Help, Ctxt, Response, MyString
-    msg = "Deseja salvar e efetuar backup do Excel?" ' Define a mensagem.
-    Style = vbYesNo + vbQuestion + vbDefaultButton2 ' Define os botões.
-    Title = "Salvar Arquivo" ' Define o título.
-    Response = MsgBox(msg, Style, Title)
-    If Response = vbYes Then ' O usuário escolheu Sim.
-    LabelStatus = "Backup iniciado"
-        MyString = "Sim" ' Executa alguma ação.
-            Sheets("Menu Principal").Select
-            ThisWorkbook.Save
-            Call SaveWorkbookBackup
-    Else
-    MyString = "Não" ' Nada é executado.
-    'não salva
+
+    If MsgBox("Deseja salvar e efetuar backup do Excel?", _
+              vbYesNo + vbQuestion + vbDefaultButton2, "Salvar Arquivo") <> vbYes Then
+        LabelStatus = "Backup cancelado."
+        Exit Sub
     End If
-    
+
+    LabelStatus = "Backup iniciado"
+    Range("u1") = Range("u1") + 1
+    Sheets("Menu Principal").Select
+    ThisWorkbook.Save
+    SaveWorkbookBackup
     LabelStatus = "Backup finalizado..."
 End Sub
 
