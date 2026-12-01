@@ -30,7 +30,7 @@ Private Sub UserForm_Initialize()
 
     Call RemoveBotao(Me)
 
-    ' Posiciona a planilha no inÌcio da tabela Entradas
+    ' Posiciona a planilha no in√≠cio da tabela Entradas
     Set ws = ThisWorkbook.Worksheets("Entradas")
     ws.Activate
     Application.GoTo Reference:=ws.Range("A3"), Scroll:=True
@@ -47,7 +47,7 @@ Private Sub UserForm_Initialize()
 End Sub
 
 Private Sub TextBoxPesquisa_Change()
-    ' Para bases muito grandes, se quiser pesquisar sÛ a partir de 2 caracteres,
+    ' Para bases muito grandes, se quiser pesquisar s√≥ a partir de 2 caracteres,
     ' descomente o bloco abaixo:
     '
     'If Len(Trim$(Me.TextBoxPesquisa.Text)) < 2 Then
@@ -59,7 +59,7 @@ Private Sub TextBoxPesquisa_Change()
 End Sub
 
 Private Sub TextBoxPesquisaFilial_Change()
-    ' Para bases muito grandes, se quiser pesquisar sÛ a partir de 2 caracteres,
+    ' Para bases muito grandes, se quiser pesquisar s√≥ a partir de 2 caracteres,
     ' descomente o bloco abaixo:
     '
     'If Len(Trim$(Me.TextBoxPesquisa.Text)) < 2 Then
@@ -78,7 +78,7 @@ Private Sub CommandButtonCopiarEntradaPFilial_Click()
     UN.text = UNFilial.text
     COD.text = CODFilial.text
     
-    ComboBox_VEÕCULO.value = ComboBox_VEÕCULOFilial.value
+    ComboBox_VE√çCULO.value = ComboBox_VE√çCULOFilial.value
     
     PLACA.text = PLACAFilial.text
     ComboBox_COR.value = ComboBox_CORFilial.value
@@ -123,13 +123,13 @@ End Sub
 
 Private Sub CommandButton_Excluir_Click()
 
-'Declarar a vari·vel Resp para receber uma resposta
+'Declarar a vari√°vel Resp para receber uma resposta
 Dim resp As Integer
 Dim c As Range
 Dim msg, Style, Title, Help, Ctxt, Response, MyString
 
-'Fazer a busca do registro digitado pelo usu·rio
-LabelStatus = "Confirma a exclus„o da NFe..."
+'Fazer a busca do registro digitado pelo usu√°rio
+LabelStatus = "Confirma a exclus√£o da NFe..."
 With Worksheets("Entradas").Range("A:A")
 Set c = .Find(N_Nfe.value, LookIn:=xlValues, LookAt:=xlWhole)
 
@@ -137,8 +137,8 @@ If Not c Is Nothing Then
 
         resp = MsgBox("Tem certeza de que deseja excluir esta NFe?", vbYesNo + vbQuestion + vbDefaultButton2, "Excluir NFe")
     
-        'Style = vbYesNo + vbInformation + vbDefaultButton2 ' Define os botıes.
-        'Title = "Excluir NFe" ' Define o tÌtulo.
+        'Style = vbYesNo + vbInformation + vbDefaultButton2 ' Define os bot√µes.
+        'Title = "Excluir NFe" ' Define o t√≠tulo.
         'Response = MsgBox(Msg, Style, Title)
  
     If resp = vbYes Then
@@ -150,7 +150,7 @@ If Not c Is Nothing Then
          'Selection.EntireRow.Delete
          'Limpar as caixas de texto
          N_Nfe.value = Empty
-         ComboBox_OperaÁ„o.value = Empty
+         ComboBox_Opera√ß√£o.value = Empty
          ComboBox_OutroEnvio.value = Empty
          UN.value = Empty
          LabelTabela1.CAPTION = Empty
@@ -158,7 +158,7 @@ If Not c Is Nothing Then
             LabelTabela1.BorderColor = &H80000006
             LabelTabela.ForeColor = &H80000006
          COD.value = Empty
-         ComboBox_VEÕCULO.value = Empty
+         ComboBox_VE√çCULO.value = Empty
          PLACA.value = Empty
          Combo_ANO_MOD.value = Empty
          ComboBox_COR.value = Empty
@@ -166,23 +166,23 @@ If Not c Is Nothing Then
          Data.value = Empty
          ListBoxLista.Clear
          'Colocar o foco na primeira caixa de texto
-         ComboBox_OperaÁ„o.SetFocus
+         ComboBox_Opera√ß√£o.SetFocus
          ActiveWorkbook.Save
          Selection.End(xlDown).Select
          
     Else
         
-        msg = "Esta NFe n„o ser· excluÌda!" ' Define a mensagem.
-        Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os botıes.
-        Title = "Excluir NFe" ' Define o tÌtulo.
+        msg = "Esta NFe n√£o ser√° exclu√≠da!" ' Define a mensagem.
+        Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os bot√µes.
+        Title = "Excluir NFe" ' Define o t√≠tulo.
         Response = MsgBox(msg, Style, Title)
     End If
     
-        LabelStatus = "NFe excluÌda com sucesso..."
+        LabelStatus = "NFe exclu√≠da com sucesso..."
     
 Else
-     MsgBox "NFe n„o encontrada!"
-     LabelStatus = "NFe n„o encontrada..."
+     MsgBox "NFe n√£o encontrada!"
+     LabelStatus = "NFe n√£o encontrada..."
 End If
 End With
 Exit Sub
@@ -203,7 +203,7 @@ Private Sub CommandButton_ExcluirFilial_Click()
     
     nfeKey = N_NfeFilial.value '<<< guarda antes de limpar os campos
     
-    LabelStatus = "Confirma a exclus„o da NFe..."
+    LabelStatus = "Confirma a exclus√£o da NFe..."
 
     With Worksheets("Entradas Filial").Range("A:A")
         Set c = .Find(What:=nfeKey, LookIn:=xlValues, LookAt:=xlWhole)
@@ -217,7 +217,7 @@ Private Sub CommandButton_ExcluirFilial_Click()
                 'Exclui na planilha Entradas Filial (A:M)
                 c.Resize(1, 13).Delete Shift:=xlUp
 
-                'Exclui tambÈm na planilha Entradas Anual Filial (A:M)
+                'Exclui tamb√©m na planilha Entradas Anual Filial (A:M)
                 With Worksheets("Entradas Anual Filial").Range("A:A")
                     Set cAnual = .Find(What:=nfeKey, LookIn:=xlValues, LookAt:=xlWhole)
                     If Not cAnual Is Nothing Then
@@ -229,14 +229,14 @@ Private Sub CommandButton_ExcluirFilial_Click()
 
                 'Limpar as caixas de texto
                 N_NfeFilial.value = Empty
-                ComboBox_OperaÁ„oFilial.value = Empty
+                ComboBox_Opera√ß√£oFilial.value = Empty
                 UNFilial.value = Empty
                 LabelTabelaFilial1.CAPTION = Empty
                     LabelTabelaFilial1.BorderStyle = fmBorderStyleNone
                     LabelTabelaFilial1.BorderColor = &H80000006
                     LabelTabelaFilial.ForeColor = &H80000006
                 CODFilial.value = Empty
-                ComboBox_VEÕCULOFilial.value = Empty
+                ComboBox_VE√çCULOFilial.value = Empty
                 PLACAFilial.value = Empty
                 Combo_ANO_MODFilial.value = Empty
                 ComboBox_CORFilial.value = Empty
@@ -245,22 +245,22 @@ Private Sub CommandButton_ExcluirFilial_Click()
 
                 ListBoxLista2.Clear
 
-                ComboBox_OperaÁ„oFilial.SetFocus
+                ComboBox_Opera√ß√£oFilial.SetFocus
 
-                LabelStatus = "NFe excluÌda com sucesso..."
+                LabelStatus = "NFe exclu√≠da com sucesso..."
 
             Else
-                msg = "Esta NFe n„o ser· excluÌda!"
+                msg = "Esta NFe n√£o ser√° exclu√≠da!"
                 Style = vbOKOnly + vbInformation + vbDefaultButton2
                 Title = "Excluir NFe"
                 Response = MsgBox(msg, Style, Title)
 
-                LabelStatus = "Exclus„o cancelada."
+                LabelStatus = "Exclus√£o cancelada."
             End If
 
         Else
-            MsgBox "NFe n„o encontrada!"
-            LabelStatus = "NFe n„o encontrada..."
+            MsgBox "NFe n√£o encontrada!"
+            LabelStatus = "NFe n√£o encontrada..."
         End If
     End With
 
@@ -278,7 +278,7 @@ Private Sub CommandButton_Gravar_Click()
     atualizacaoAnterior = Application.ScreenUpdating
     On Error GoTo TrataErroGravacao
 
-'Verifica se existem cÈlulas com o mesmo valor
+'Verifica se existem c√©lulas com o mesmo valor
 Dim vernumeronfe As Double
 Dim planilha As Worksheet
 Set planilha = ThisWorkbook.Worksheets("Entradas")
@@ -289,8 +289,8 @@ If N_Nfe.text = "" Then
 End If
 
 If vernumeronfe > 0 Then
-        MsgBox "N˙mero da NFe j· cadastrado!", vbCritical, "N˙mero da NFe"
-        LabelStatus = "N˙mero da NFe j· cadastrado!"
+        MsgBox "N√∫mero da NFe j√° cadastrado!", vbCritical, "N√∫mero da NFe"
+        LabelStatus = "N√∫mero da NFe j√° cadastrado!"
         N_Nfe.BorderColor = &HFF&
         N_Nfe.BackColor = &H8080FF
         Label_N_Nfe.ForeColor = &HC0&
@@ -300,10 +300,10 @@ End If
 Application.ScreenUpdating = False
 'Ativar a primeira planilha
 ThisWorkbook.Worksheets("Entradas").Activate
-'Selecionar a cÈlula
+'Selecionar a c√©lula
 Range("A4").Select
 
-'Procurar a primeira cÈlula vazia
+'Procurar a primeira c√©lula vazia
 Do
   If Not (IsEmpty(ActiveCell)) Then
       ActiveCell.Offset(1, 0).Select
@@ -312,9 +312,9 @@ Loop Until IsEmpty(ActiveCell) = True
 
 'Carregar os dados digitados nas caixas de texto para a planilha
 ActiveCell.value = N_Nfe.value
-ActiveCell.Offset(0, 1).value = ComboBox_OperaÁ„o.value
+ActiveCell.Offset(0, 1).value = ComboBox_Opera√ß√£o.value
 ActiveCell.Offset(0, 2).value = UN.value
-ActiveCell.Offset(0, 3).value = ComboBox_VEÕCULO.value
+ActiveCell.Offset(0, 3).value = ComboBox_VE√çCULO.value
 ActiveCell.Offset(0, 4).value = COD.value
 ActiveCell.Offset(0, 5).value = PLACA.value
 ActiveCell.Offset(0, 6).value = Combo_ANO_MOD.value
@@ -325,10 +325,10 @@ ActiveCell.Offset(0, 10).value = ComboBox_OutroEnvio.value
 
 'Ativar a primeira planilha
 ThisWorkbook.Worksheets("Entradas Anual").Activate
-'Selecionar a cÈlula
+'Selecionar a c√©lula
 Range("A4").Select
 
-'Procurar a primeira cÈlula vazia
+'Procurar a primeira c√©lula vazia
 Do
   If Not (IsEmpty(ActiveCell)) Then
       ActiveCell.Offset(1, 0).Select
@@ -337,9 +337,9 @@ Loop Until IsEmpty(ActiveCell) = True
 
 'Carregar os dados digitados nas caixas de texto para a planilha
 ActiveCell.value = N_Nfe.value
-ActiveCell.Offset(0, 1).value = ComboBox_OperaÁ„o.value
+ActiveCell.Offset(0, 1).value = ComboBox_Opera√ß√£o.value
 ActiveCell.Offset(0, 2).value = UN.value
-ActiveCell.Offset(0, 3).value = ComboBox_VEÕCULO.value
+ActiveCell.Offset(0, 3).value = ComboBox_VE√çCULO.value
 ActiveCell.Offset(0, 4).value = COD.value
 ActiveCell.Offset(0, 5).value = PLACA.value
 ActiveCell.Offset(0, 6).value = Combo_ANO_MOD.value
@@ -349,28 +349,28 @@ ActiveCell.Offset(0, 9).value = CDate(Data.value)
 
 'Limpar as caixas de texto
 N_Nfe.value = Empty
-ComboBox_OperaÁ„o.value = "Compra"
+ComboBox_Opera√ß√£o.value = "Compra"
 ComboBox_OutroEnvio.value = ""
 UN.value = "1"
-ComboBox_OutroEnvio.text = "N√O"
+ComboBox_OutroEnvio.text = "N√ÉO"
 Me.LabelTabela1.CAPTION = ""
     Me.LabelTabela1.BorderStyle = fmBorderStyleNone
     Me.LabelTabela1.BorderColor = &H80000006
     Me.LabelTabela.ForeColor = &H80000006
 N_Nfe.value = ""
 COD.value = Empty
-ComboBox_VEÕCULO.value = Empty
+ComboBox_VE√çCULO.value = Empty
 PLACA.value = Empty
 Combo_ANO_MOD.value = Empty
 ComboBox_COR.value = Empty
 txt_Valor.value = Empty
 Data.value = Format(Now, "dd/mm/yyyy")
 
-'Colocar o foco na primeira caixa de texto e retornar ‡ planilha Entradas
+'Colocar o foco na primeira caixa de texto e retornar √† planilha Entradas
 ThisWorkbook.Worksheets("Entradas").Select
 Range("A3").Select
 ThisWorkbook.Save
-ComboBox_OperaÁ„o.SetFocus
+ComboBox_Opera√ß√£o.SetFocus
 Application.ScreenUpdating = atualizacaoAnterior
 
     LabelStatus = "NFe inserida com sucesso..."
@@ -379,7 +379,7 @@ TrataErroGravacao:
     numeroErro = Err.Number
     descricaoErro = Err.Description
     Application.ScreenUpdating = atualizacaoAnterior
-    MsgBox "Falha ao gravar NFe (" & numeroErro & "): " & descricaoErro, vbExclamation, "GravaÁ„o de NFe"
+    MsgBox "Falha ao gravar NFe (" & numeroErro & "): " & descricaoErro, vbExclamation, "Grava√ß√£o de NFe"
 
 End Sub
 
@@ -390,7 +390,7 @@ End Sub
 
 Private Sub CommandButton_GravarFilial_Click()
 
-'Verifica se existem cÈlulas com o mesmo valor
+'Verifica se existem c√©lulas com o mesmo valor
 Dim vernumeronfe As Double
 Dim planilha As Worksheet
 Set planilha = ThisWorkbook.Worksheets("Entradas Filial")
@@ -401,8 +401,8 @@ If N_NfeFilial.text = "" Then
 End If
 
 If vernumeronfe > 0 Then
-        MsgBox "N˙mero da NFe j· cadastrado!", vbCritical, "N˙mero da NFe"
-        LabelStatus = "N˙mero da NFe j· cadastrado!"
+        MsgBox "N√∫mero da NFe j√° cadastrado!", vbCritical, "N√∫mero da NFe"
+        LabelStatus = "N√∫mero da NFe j√° cadastrado!"
         N_NfeFilial.BorderColor = &HFF&
         N_NfeFilial.BackColor = &H8080FF
         N_NfeFilial.ForeColor = &HC0&
@@ -411,10 +411,10 @@ End If
 
 'Ativar a primeira planilha
 ThisWorkbook.Worksheets("Entradas Filial").Activate
-'Selecionar a cÈlula
+'Selecionar a c√©lula
 Range("A4").Select
 
-'Procurar a primeira cÈlula vazia
+'Procurar a primeira c√©lula vazia
 Do
   If Not (IsEmpty(ActiveCell)) Then
       ActiveCell.Offset(1, 0).Select
@@ -423,9 +423,9 @@ Loop Until IsEmpty(ActiveCell) = True
 
 'Carregar os dados digitados nas caixas de texto para a planilha
 ActiveCell.value = N_NfeFilial.value
-ActiveCell.Offset(0, 1).value = ComboBox_OperaÁ„oFilial.value
+ActiveCell.Offset(0, 1).value = ComboBox_Opera√ß√£oFilial.value
 ActiveCell.Offset(0, 2).value = UNFilial.value
-ActiveCell.Offset(0, 3).value = ComboBox_VEÕCULOFilial.value
+ActiveCell.Offset(0, 3).value = ComboBox_VE√çCULOFilial.value
 ActiveCell.Offset(0, 4).value = CODFilial.value
 ActiveCell.Offset(0, 5).value = PLACAFilial.value
 ActiveCell.Offset(0, 6).value = Combo_ANO_MODFilial.value
@@ -437,10 +437,10 @@ ActiveCell.Offset(0, 11).value = TextBoxChaveDeAcessoFilial.value
 
 'Ativar a primeira planilha
 ThisWorkbook.Worksheets("Entradas Anual Filial").Activate
-'Selecionar a cÈlula
+'Selecionar a c√©lula
 Range("A4").Select
 
-'Procurar a primeira cÈlula vazia
+'Procurar a primeira c√©lula vazia
 Do
   If Not (IsEmpty(ActiveCell)) Then
       ActiveCell.Offset(1, 0).Select
@@ -449,9 +449,9 @@ Loop Until IsEmpty(ActiveCell) = True
 
 'Carregar os dados digitados nas caixas de texto para a planilha
 ActiveCell.value = N_NfeFilial.value
-ActiveCell.Offset(0, 1).value = ComboBox_OperaÁ„oFilial.value
+ActiveCell.Offset(0, 1).value = ComboBox_Opera√ß√£oFilial.value
 ActiveCell.Offset(0, 2).value = UNFilial.value
-ActiveCell.Offset(0, 3).value = ComboBox_VEÕCULOFilial.value
+ActiveCell.Offset(0, 3).value = ComboBox_VE√çCULOFilial.value
 ActiveCell.Offset(0, 4).value = CODFilial.value
 ActiveCell.Offset(0, 5).value = PLACAFilial.value
 ActiveCell.Offset(0, 6).value = Combo_ANO_MODFilial.value
@@ -461,7 +461,7 @@ ActiveCell.Offset(0, 9).value = CDate(DataFilial.value)
 
 'Limpar as caixas de texto
 Me.N_NfeFilial.value = ""
-Me.ComboBox_OperaÁ„oFilial = "Compra"
+Me.ComboBox_Opera√ß√£oFilial = "Compra"
 Me.ComboBox_OutroEnvioFilial.value = ""
 Me.TextBoxChaveDeAcessoFilial.value = ""
 Me.UNFilial.value = "1"
@@ -470,7 +470,7 @@ Me.LabelTabelaFilial1.CAPTION = ""
     Me.LabelTabelaFilial1.BorderColor = &H80000006
     Me.LabelTabelaFilial.ForeColor = &H80000006
 Me.CODFilial.value = ""
-Me.ComboBox_VEÕCULOFilial.value = ""
+Me.ComboBox_VE√çCULOFilial.value = ""
 Me.PLACAFilial.value = ""
 Me.Combo_ANO_MODFilial.value = ""
 Me.ComboBox_CORFilial.value = ""
@@ -480,10 +480,10 @@ Me.ListBoxLista2.Clear
 Me.N_NfeFilial.SetFocus
 Me.TextBoxPesquisaFilial.value = ""
 
-'Colocar o foco na primeira caixa de texto e retornar ‡ planilha Entradas
+'Colocar o foco na primeira caixa de texto e retornar √† planilha Entradas
 Sheets("Entradas Filial").Select
 Range("A3").Select
-ComboBox_OperaÁ„oFilial.SetFocus
+ComboBox_Opera√ß√£oFilial.SetFocus
 
     LabelStatus = "NFe inserida com sucesso..."
 End Sub
@@ -496,7 +496,7 @@ End Sub
 Private Sub CommandButton_Limpar_Click()
 
 Me.N_Nfe.value = ""
-Me.ComboBox_OperaÁ„o = "Compra"
+Me.ComboBox_Opera√ß√£o = "Compra"
 Me.ComboBox_OutroEnvio.value = ""
 Me.UN.value = "1"
 Me.ComboBox_OutroEnvio.text = ""
@@ -505,7 +505,7 @@ Me.LabelTabela1.CAPTION = ""
     Me.LabelTabela1.BorderColor = &H80000006
     Me.LabelTabela.ForeColor = &H80000006
 Me.COD.value = ""
-Me.ComboBox_VEÕCULO.value = ""
+Me.ComboBox_VE√çCULO.value = ""
 Me.PLACA.value = ""
 Me.Combo_ANO_MOD.value = ""
 Me.ComboBox_COR.value = ""
@@ -529,7 +529,7 @@ End Sub
 Private Sub CommandButton_LimparFilial_Click()
 
 Me.N_NfeFilial.value = ""
-Me.ComboBox_OperaÁ„oFilial = "Compra"
+Me.ComboBox_Opera√ß√£oFilial = "Compra"
 Me.ComboBox_OutroEnvioFilial.value = ""
 Me.TextBoxChaveDeAcessoFilial.value = ""
 Me.UNFilial.value = "1"
@@ -538,7 +538,7 @@ Me.LabelTabelaFilial1.CAPTION = ""
     Me.LabelTabelaFilial1.BorderColor = &H80000006
     Me.LabelTabelaFilial.ForeColor = &H80000006
 Me.CODFilial.value = ""
-Me.ComboBox_VEÕCULOFilial.value = ""
+Me.ComboBox_VE√çCULOFilial.value = ""
 Me.PLACAFilial.value = ""
 Me.Combo_ANO_MODFilial.value = ""
 Me.ComboBox_CORFilial.value = ""
@@ -619,22 +619,22 @@ End Sub
 
 Private Sub CommandButtonAlterar_Click()
 
-'Declarar a vari·vel Resp para receber uma resposta
+'Declarar a vari√°vel Resp para receber uma resposta
 Dim resp As Integer
 Dim c As Range
 Dim msg, Style, Title, Help, Ctxt, Response, MyString
 
-'Fazer a busca do registro digitado pelo usu·rio
+'Fazer a busca do registro digitado pelo usu√°rio
 With Worksheets("Entradas").Range("A:A")
 Set c = .Find(TextBoxPesquisa, LookIn:=xlValues, LookAt:=xlWhole)
 
 If Not c Is Nothing Then
         
-        LabelStatus = "Confirma a alteraÁ„o da nota de entrada..."
-        resp = MsgBox("Tem certeza de que deseja alterar este ServiÁo Prestado?", vbYesNo + vbQuestion + vbDefaultButton2, "Alterar nota de entrada")
+        LabelStatus = "Confirma a altera√ß√£o da nota de entrada..."
+        resp = MsgBox("Tem certeza de que deseja alterar este Servi√ßo Prestado?", vbYesNo + vbQuestion + vbDefaultButton2, "Alterar nota de entrada")
     
     If resp = vbYes Then
-        LabelStatus = "SolicitaÁ„o iniciada..."
+        LabelStatus = "Solicita√ß√£o iniciada..."
         MouseCursor (32514)
         c.Select
         ActiveCell.Resize(1, 11).Select
@@ -643,10 +643,10 @@ If Not c Is Nothing Then
                        
                 'Ativar a primeira planilha
                 ThisWorkbook.Worksheets("Entradas").Activate
-                'Selecionar a cÈlula
+                'Selecionar a c√©lula
                 Range("A4").Select
                 
-                'Procurar a primeira cÈlula vazia
+                'Procurar a primeira c√©lula vazia
                 Do
                   If Not (IsEmpty(ActiveCell)) Then
                       ActiveCell.Offset(1, 0).Select
@@ -655,9 +655,9 @@ If Not c Is Nothing Then
                 
                 'Carregar os dados digitados nas caixas de texto para a planilha
                 ActiveCell.value = N_Nfe.value
-                ActiveCell.Offset(0, 1).value = ComboBox_OperaÁ„o.value
+                ActiveCell.Offset(0, 1).value = ComboBox_Opera√ß√£o.value
                 ActiveCell.Offset(0, 2).value = UN.value
-                ActiveCell.Offset(0, 3).value = ComboBox_VEÕCULO.value
+                ActiveCell.Offset(0, 3).value = ComboBox_VE√çCULO.value
                 ActiveCell.Offset(0, 4).value = COD.value
                 ActiveCell.Offset(0, 5).value = PLACA.value
                 ActiveCell.Offset(0, 6).value = Combo_ANO_MOD.value
@@ -673,10 +673,10 @@ If Not c Is Nothing Then
                         Selection.ClearContents 'Shift:=xlUp
                         Application.CalculateFull
                 
-                'Selecionar a cÈlula
+                'Selecionar a c√©lula
                 Range("A4").Select
                 
-                'Procurar a primeira cÈlula vazia
+                'Procurar a primeira c√©lula vazia
                 Do
                   If Not (IsEmpty(ActiveCell)) Then
                       ActiveCell.Offset(1, 0).Select
@@ -685,9 +685,9 @@ If Not c Is Nothing Then
                 
                 'Carregar os dados digitados nas caixas de texto para a planilha
                 ActiveCell.value = N_Nfe.value
-                ActiveCell.Offset(0, 1).value = ComboBox_OperaÁ„o.value
+                ActiveCell.Offset(0, 1).value = ComboBox_Opera√ß√£o.value
                 ActiveCell.Offset(0, 2).value = UN.value
-                ActiveCell.Offset(0, 3).value = ComboBox_VEÕCULO.value
+                ActiveCell.Offset(0, 3).value = ComboBox_VE√çCULO.value
                 ActiveCell.Offset(0, 4).value = COD.value
                 ActiveCell.Offset(0, 5).value = PLACA.value
                 ActiveCell.Offset(0, 6).value = Combo_ANO_MOD.value
@@ -697,11 +697,11 @@ If Not c Is Nothing Then
                 
                 'Limpar as caixas de texto
                 Me.N_Nfe.value = ""
-                Me.ComboBox_OperaÁ„o = "Compra"
+                Me.ComboBox_Opera√ß√£o = "Compra"
                 Me.ComboBox_OutroEnvio.value = ""
                 Me.UN.value = "1"
                 Me.COD.value = ""
-                Me.ComboBox_VEÕCULO.value = ""
+                Me.ComboBox_VE√çCULO.value = ""
                 Me.PLACA.value = ""
                 Me.Combo_ANO_MOD.value = ""
                 Me.ComboBox_COR.value = ""
@@ -710,37 +710,37 @@ If Not c Is Nothing Then
                 ListBoxLista.Clear
                 LabelStatus = "Todos os campos limpos..."
 
-        'Colocar o foco na primeira caixa de texto e retornar ‡ planilha Entradas
+        'Colocar o foco na primeira caixa de texto e retornar √† planilha Entradas
         Sheets("Entradas").Select
         N_Nfe.SetFocus
 
     'Salva toda a planilha do Excel
     LabelStatus = "Salvando planilha..."
     ActiveWorkbook.Save
-    'Redimensiona automaticamente todas as cÈlulas da planilha
-    LabelStatus = "Redimensionando cÈlulas..."
+    'Redimensiona automaticamente todas as c√©lulas da planilha
+    LabelStatus = "Redimensionando c√©lulas..."
     ThisWorkbook.Worksheets("Entradas").Cells.EntireColumn.AutoFit
     Range("A3").End(xlDown).Offset(1, 0).Select
     LabelStatus = "Nota de entrada alterada com sucesso..."
          
     Else
                 
-        LabelStatus = "Nota de entrada n„o foi alterada..."
+        LabelStatus = "Nota de entrada n√£o foi alterada..."
         Range("A3").End(xlDown).Offset(1, 0).Select
-        msg = "Esta nota de entrada n„o ser· alterada!" ' Define a mensagem.
-        Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os botıes.
-        Title = "Alterar nota de entrada" ' Define o tÌtulo.
+        msg = "Esta nota de entrada n√£o ser√° alterada!" ' Define a mensagem.
+        Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os bot√µes.
+        Title = "Alterar nota de entrada" ' Define o t√≠tulo.
         Response = MsgBox(msg, Style, Title)
 
     End If
     
     Else
         
-        LabelStatus = "Nota de entrada n„o encontrada..."
+        LabelStatus = "Nota de entrada n√£o encontrada..."
         Range("A3").End(xlDown).Offset(1, 0).Select
-        msg = "Nota de entrada n„o encontrada!" ' Define a mensagem.
-        Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os botıes.
-        Title = "Alterar nota de entrada" ' Define o tÌtulo.
+        msg = "Nota de entrada n√£o encontrada!" ' Define a mensagem.
+        Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os bot√µes.
+        Title = "Alterar nota de entrada" ' Define o t√≠tulo.
         Response = MsgBox(msg, Style, Title)
         
 End If
@@ -755,7 +755,7 @@ Private Sub CommandButtonCopiarEntrada_Click()
     Cad_NFE_Saida.TextBox_N_Entrada.value = Cad_NFE.N_Nfe.value
     Cad_NFE_Saida.ComboBox_OutroEnvio.value = Cad_NFE.ComboBox_OutroEnvio.value
     Cad_NFE_Saida.COD.value = Cad_NFE.COD.value
-    Cad_NFE_Saida.ComboBox_VEÕCULO.value = Cad_NFE.ComboBox_VEÕCULO.value
+    Cad_NFE_Saida.ComboBox_VE√çCULO.value = Cad_NFE.ComboBox_VE√çCULO.value
     Cad_NFE_Saida.TextBox_PLACA.value = Cad_NFE.PLACA.value
     Cad_NFE_Saida.ComboBox_Ano.value = Cad_NFE.Combo_ANO_MOD.value
     Cad_NFE_Saida.ComboBox_COR.value = Cad_NFE.ComboBox_COR.value
@@ -775,7 +775,7 @@ Private Sub CommandButtonCopiarEntradaFilial_Click()
     Cad_NFE_Saida.ComboBox_OutroEnvioFilial.value = Cad_NFE.ComboBox_OutroEnvioFilial.value
     Cad_NFE_Saida.TextBoxChaveDeAcessoFilial.value = Cad_NFE.TextBoxChaveDeAcessoFilial.value
     Cad_NFE_Saida.CODFilial.value = Cad_NFE.CODFilial.value
-    Cad_NFE_Saida.ComboBox_VEÕCULOFilial.value = Cad_NFE.ComboBox_VEÕCULOFilial.value
+    Cad_NFE_Saida.ComboBox_VE√çCULOFilial.value = Cad_NFE.ComboBox_VE√çCULOFilial.value
     Cad_NFE_Saida.TextBox_PLACAFilial.value = Cad_NFE.PLACAFilial.value
     Cad_NFE_Saida.ComboBox_AnoFilial.value = Cad_NFE.Combo_ANO_MODFilial.value
     Cad_NFE_Saida.ComboBox_CORFilial.value = Cad_NFE.ComboBox_CORFilial.value
@@ -806,9 +806,9 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
 
     Set ws = ThisWorkbook.Worksheets("Entradas Filial")
 
-    'Pesquisa de cima para baixo, comeÁando pela primeira linha.
+    'Pesquisa de cima para baixo, come√ßando pela primeira linha.
     Set celula = ws.Columns("B").Find( _
-        What:="DevoluÁ„o", _
+        What:="Devolu√ß√£o", _
         After:=ws.Cells(ws.rows.count, "B"), _
         LookIn:=xlValues, _
         LookAt:=xlPart, _
@@ -819,7 +819,7 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
         SearchFormat:=False)
 
     If celula Is Nothing Then
-        MsgBox "Nenhuma linha contendo 'DevoluÁ„o' foi encontrada na coluna B.", _
+        MsgBox "Nenhuma linha contendo 'Devolu√ß√£o' foi encontrada na coluna B.", _
                vbInformation
         Exit Sub
     End If
@@ -827,12 +827,12 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
     linha = celula.row
 
     '==========================================================
-    ' VALIDA E FORMATA O VALOR MONET¡RIO
+    ' VALIDA E FORMATA O VALOR MONET√ÅRIO
     '==========================================================
     If Not IsNumeric(ws.Cells(linha, "I").Value2) Then
 
-        MsgBox "O valor informado na coluna I n„o È numÈrico.", _
-               vbExclamation, "Valor inv·lido"
+        MsgBox "O valor informado na coluna I n√£o √© num√©rico.", _
+               vbExclamation, "Valor inv√°lido"
 
         Exit Sub
 
@@ -840,18 +840,18 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
 
     ValorMoeda = CCur(ws.Cells(linha, "I").Value2)
 
-    'Aplica a formataÁ„o monet·ria regional
+    'Aplica a formata√ß√£o monet√°ria regional
     ValorFormatado = FormatCurrency(ValorMoeda, 2)
 
     '==========================================================
-    ' CARREGA OS DADOS NO FORMUL¡RIO Cad_NFE
+    ' CARREGA OS DADOS NO FORMUL√ÅRIO Cad_NFE
     '==========================================================
     With Me
 
         .N_NfeFilial.value = ws.Cells(linha, "A").value
-        .ComboBox_OperaÁ„oFilial.value = ws.Cells(linha, "B").value
+        .ComboBox_Opera√ß√£oFilial.value = ws.Cells(linha, "B").value
         .UNFilial.value = ws.Cells(linha, "C").value
-        .ComboBox_VEÕCULOFilial.value = ws.Cells(linha, "D").value
+        .ComboBox_VE√çCULOFilial.value = ws.Cells(linha, "D").value
         .CODFilial.value = ws.Cells(linha, "E").value
         .PLACAFilial.value = ws.Cells(linha, "F").value
         .Combo_ANO_MODFilial.value = ws.Cells(linha, "G").value
@@ -869,7 +869,7 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
     End With
 
     '==========================================================
-    ' CARREGA O FORMUL¡RIO DE SAÕDA
+    ' CARREGA O FORMUL√ÅRIO DE SA√çDA
     '==========================================================
     Load Cad_NFE_Saida
 
@@ -884,13 +884,13 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
         .TextBoxChaveDeAcessoFilial.value = Me.TextBoxChaveDeAcessoFilial.value
 
         .CODFilial.value = Me.CODFilial.value
-        .ComboBox_VEÕCULOFilial.value = Me.ComboBox_VEÕCULOFilial.value
+        .ComboBox_VE√çCULOFilial.value = Me.ComboBox_VE√çCULOFilial.value
         .TextBox_PLACAFilial.value = Me.PLACAFilial.value
         .ComboBox_AnoFilial.value = Me.Combo_ANO_MODFilial.value
         .ComboBox_CORFilial.value = Me.ComboBox_CORFilial.value
 
         '======================================================
-        ' VALORES MONET¡RIOS FORMATADOS
+        ' VALORES MONET√ÅRIOS FORMATADOS
         '======================================================
         .TextBox_Valor_EntradaFilial.value = ValorFormatado
 
@@ -902,7 +902,7 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
     End With
 
     '==========================================================
-    ' FINALIZA A OPERA«√O
+    ' FINALIZA A OPERA√á√ÉO
     '==========================================================
     Me.Hide
 
@@ -915,7 +915,7 @@ Private Sub CommandButtonCopiarAutoEntradaFilial_Click()
 
 TratarErro:
 
-    MsgBox "N„o foi possÌvel copiar os dados." & vbCrLf & _
+    MsgBox "N√£o foi poss√≠vel copiar os dados." & vbCrLf & _
            "Erro " & Err.Number & ": " & Err.Description, _
            vbExclamation
 
@@ -928,7 +928,7 @@ End Sub
 
 Private Sub CommandButtonFiltroCompra_Click()
     
-    LabelStatus = "Filtrar NFe por operaÁ„o..."
+    LabelStatus = "Filtrar NFe por opera√ß√£o..."
     UserFormFiltro.Show
 End Sub
 
@@ -948,7 +948,7 @@ End Sub
 
 Private Sub CommandButtonFiltroCompraFilial_Click()
     
-    LabelStatus = "Filtrar NFe por operaÁ„o..."
+    LabelStatus = "Filtrar NFe por opera√ß√£o..."
     UserFormFiltro.Show
 End Sub
 
@@ -1019,13 +1019,13 @@ Private Sub CommandButtonChaveR_Click()
 
     On Error GoTo TratarErro
 
-    'Preserva as configuraÁıes atuais do Excel
+    'Preserva as configura√ß√µes atuais do Excel
     estadoEventos = Application.EnableEvents
     estadoTela = Application.ScreenUpdating
 
     Set ws = ThisWorkbook.Worksheets("Entradas Filial")
 
-    'Localiza a ˙ltima linha preenchida da coluna L
+    'Localiza a √∫ltima linha preenchida da coluna L
     ultimaLinha = ws.Cells(ws.rows.count, "L").End(xlUp).row
 
     If ultimaLinha < 2 Then
@@ -1058,17 +1058,17 @@ Private Sub CommandButtonChaveR_Click()
 
                         chaveCorrigida = chaveOriginal
 
-                        'Remove espaÁos comuns e especiais
+                        'Remove espa√ßos comuns e especiais
                         chaveCorrigida = Replace(chaveCorrigida, " ", "")
                         chaveCorrigida = Replace(chaveCorrigida, ChrW(160), "")
                         chaveCorrigida = Replace(chaveCorrigida, ChrW(8239), "")
 
-                        'Remove tabulaÁıes e quebras de linha
+                        'Remove tabula√ß√µes e quebras de linha
                         chaveCorrigida = Replace(chaveCorrigida, vbTab, "")
                         chaveCorrigida = Replace(chaveCorrigida, vbCr, "")
                         chaveCorrigida = Replace(chaveCorrigida, vbLf, "")
 
-                        'Atualiza somente quando necess·rio
+                        'Atualiza somente quando necess√°rio
                         If chaveOriginal <> chaveCorrigida Then
 
                             celula.Value2 = chaveCorrigida
@@ -1076,14 +1076,14 @@ Private Sub CommandButtonChaveR_Click()
 
                         End If
 
-                        'Ignora o aviso "N˙mero armazenado como texto"
+                        'Ignora o aviso "N√∫mero armazenado como texto"
                         celula.Errors(xlNumberAsText).Ignore = True
 
                     End If
 
                 ElseIf Len(CStr(celula.Value2)) > 0 Then
 
-                    'N„o altera n˙meros que possam ter perdido precis„o
+                    'N√£o altera n√∫meros que possam ter perdido precis√£o
                     totalNumerico = totalNumerico + 1
 
                 End If
@@ -1100,9 +1100,9 @@ Private Sub CommandButtonChaveR_Click()
     MsgBox totalCorrigido & _
            " chave(s) de acesso corrigida(s)!" & _
            vbCrLf & vbCrLf & _
-           "Avisos de n˙meros armazenados como texto ignorados." & _
+           "Avisos de n√∫meros armazenados como texto ignorados." & _
            IIf(totalNumerico > 0, vbCrLf & _
-           totalNumerico & " cÈlula(s) numÈrica(s) n„o alterada(s).", ""), _
+           totalNumerico & " c√©lula(s) num√©rica(s) n√£o alterada(s).", ""), _
            vbInformation, "Chaves de Acesso NF-e"
 
     Exit Sub
@@ -1152,28 +1152,20 @@ Private Sub CommandButton_Saidas_Click()
 End Sub
 
 Private Sub CommandButtonSalvarTudo_Click()
-
     LabelStatus = "Deseja iniciar o Backup?"
 
-    Range("u1") = Range("u1") + 1
-    Dim msg, Style, Title, Help, Ctxt, Response, MyString
-    msg = "Deseja salvar e efetuar backup do Excel?" ' Define a mensagem.
-    Style = vbYesNo + vbQuestion + vbDefaultButton2 ' Define os botıes.
-    Title = "Salvar Arquivo" ' Define o tÌtulo.
-    Response = MsgBox(msg, Style, Title)
-    If Response = vbYes Then ' O usu·rio escolheu Sim.
-    LabelStatus = "Backup iniciado"
-        MyString = "Sim" ' Executa alguma aÁ„o.
-            Sheets("Menu Principal").Select
-            ThisWorkbook.Save
-            Call SaveWorkbookBackup
-    Else
-    MyString = "N„o" ' Nada È executado.
-    'n„o salva
+    If MsgBox("Deseja salvar e efetuar backup do Excel?", _
+              vbYesNo + vbQuestion + vbDefaultButton2, "Salvar Arquivo") <> vbYes Then
+        LabelStatus = "Backup cancelado."
+        Exit Sub
     End If
-    
+
+    LabelStatus = "Backup iniciado"
+    Range("u1") = Range("u1") + 1
+    Sheets("Menu Principal").Select
+    ThisWorkbook.Save
+    SaveWorkbookBackup
     LabelStatus = "Backup finalizado..."
-    
 End Sub
 
 Private Sub CommandButtonSalvarTudo_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal Y As Single)
@@ -1194,7 +1186,7 @@ End Sub
 
 Private Sub Data_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
     
 Data.MaxLength = 10 '10/10/2014
     Select Case KeyAscii
@@ -1210,7 +1202,7 @@ End Sub
 
 Private Sub DataFilial_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
     
 Data.MaxLength = 10 '10/10/2014
     Select Case KeyAscii
@@ -1236,9 +1228,9 @@ Private Sub UserForm_QueryClose(cancel As Integer, CloseMode As Integer)
     cancel = True
     Range("u1") = Range("u1") + 1
     Dim msg, Style, Title, Help, Ctxt, Response, MyString
-    msg = "Por favor, use o bot„o Fechar em AÁıes." ' Define a mensagem.
-    Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os botıes.
-    Title = "Fechar Cadastro" ' Define o tÌtulo.
+    msg = "Por favor, use o bot√£o Fechar em A√ß√µes." ' Define a mensagem.
+    Style = vbOKOnly + vbInformation + vbDefaultButton2 ' Define os bot√µes.
+    Title = "Fechar Cadastro" ' Define o t√≠tulo.
     Response = MsgBox(msg, Style, Title)
   End If
 End Sub
@@ -1246,21 +1238,21 @@ End Sub
 Private Sub CommandButtonLerXML_Click()
 
     Dim xmlFile As String
-    Dim xmlDoc As Object 'MSXML2.DOMDocument60 ou vers„o correspondente
+    Dim xmlDoc As Object 'MSXML2.DOMDocument60 ou vers√£o correspondente
     
         LabelStatus = "Selecionar o arquivo XML..."
     
-    'Selecionar o arquivo XML usando o di·logo "Abrir"
+    'Selecionar o arquivo XML usando o di√°logo "Abrir"
     xmlFile = Application.GetOpenFilename("Arquivos XML (*.xml), *.xml")
     
     If xmlFile = "False" Then
-        'Usu·rio cancelou a seleÁ„o do arquivo
-            LabelStatus = "OperaÁ„o cancelada..."
+        'Usu√°rio cancelou a sele√ß√£o do arquivo
+            LabelStatus = "Opera√ß√£o cancelada..."
         Exit Sub
     End If
     
     'Criar o objeto DOMDocument e carregar o arquivo XML
-    Set xmlDoc = CreateObject("MSXML2.DOMDocument.6.0") 'ou vers„o correspondente
+    Set xmlDoc = CreateObject("MSXML2.DOMDocument.6.0") 'ou vers√£o correspondente
     xmlDoc.async = False
     xmlDoc.Load xmlFile
     
@@ -1271,18 +1263,18 @@ Private Sub CommandButtonLerXML_Click()
         Exit Sub
     End If
     
-    'Definir o namespace padr„o para facilitar as consultas XPath
+    'Definir o namespace padr√£o para facilitar as consultas XPath
     xmlDoc.SetProperty "SelectionNamespaces", "xmlns:ns='http://www.portalfiscal.inf.br/nfe'"
     
     'Preencher as TextBoxes com os dados do XML
     Me.N_Nfe.value = xmlDoc.SelectSingleNode("//ns:nNF").text
     Me.COD.value = xmlDoc.SelectSingleNode("//ns:cProd").text
     
-    ' Converter o valor para um n˙mero (tipo Double) e substituir o ponto por vÌrgula
+    ' Converter o valor para um n√∫mero (tipo Double) e substituir o ponto por v√≠rgula
     Dim valor As Double
     valor = CDbl(Replace(xmlDoc.SelectSingleNode("//ns:vNF").text, ".", ","))
     
-    ' Aplicar a formataÁ„o e inserir na TextBox
+    ' Aplicar a formata√ß√£o e inserir na TextBox
     Me.txt_Valor.value = "R$ " & Format(valor, "#,##0.00")
     
     'Extrair a parte "Marca/Modelo Placa Renavam Chassi Ano/Mod Cor" do elemento <xProd>
@@ -1319,13 +1311,13 @@ Private Sub CommandButtonLerXML_Click()
         AnoMod = Mid(xProdText, startAnoMod, startCor - startAnoMod - 5)
         tudoAposCor = Mid(xProdText, startCor)
     Else
-        marcaModelo = "N„o encontrado"
-        PLACA = "N„o encontrado"
-        AnoMod = "N„o encontrado"
-        tudoAposCor = "N„o encontrado"
+        marcaModelo = "N√£o encontrado"
+        PLACA = "N√£o encontrado"
+        AnoMod = "N√£o encontrado"
+        tudoAposCor = "N√£o encontrado"
     End If
     
-    Me.ComboBox_VEÕCULO.value = marcaModelo
+    Me.ComboBox_VE√çCULO.value = marcaModelo
     Me.PLACA.value = PLACA
     Me.Combo_ANO_MOD.value = AnoMod
     Me.ComboBox_COR.value = tudoAposCor
@@ -1333,7 +1325,7 @@ Private Sub CommandButtonLerXML_Click()
     Dim anoDigitado As String
     Dim anoConvertido As Integer
 
-    ' ObtÈm o ano digitado pelo usu·rio da TextBox Combo_ANO_MOD
+    ' Obt√©m o ano digitado pelo usu√°rio da TextBox Combo_ANO_MOD
     anoDigitado = Combo_ANO_MOD.value
     
     ' Verifica se o ano digitado possui o formato "yy"
@@ -1341,23 +1333,23 @@ Private Sub CommandButtonLerXML_Click()
         ' Converte o ano de "yy" para um valor inteiro
         anoConvertido = CInt(anoDigitado)
         
-        ' Determina o sÈculo correto (1900's ou 2000's) com base no valor do ano
+        ' Determina o s√©culo correto (1900's ou 2000's) com base no valor do ano
         If anoConvertido >= 30 And anoConvertido <= 99 Then
             anoConvertido = 1900 + anoConvertido
         ElseIf anoConvertido >= 0 And anoConvertido <= 29 Then
             anoConvertido = 2000 + anoConvertido
         Else
-            ' Ano inv·lido, exibe uma mensagem de erro e limpa o valor da TextBox
-            MsgBox "Digite um ano v·lido no formato 'yy'.", vbExclamation, "Ano Inv·lido"
+            ' Ano inv√°lido, exibe uma mensagem de erro e limpa o valor da TextBox
+            MsgBox "Digite um ano v√°lido no formato 'yy'.", vbExclamation, "Ano Inv√°lido"
             Combo_ANO_MOD.text = ""
             Exit Sub
         End If
         
-        ' Atribui o ano convertido ‡ propriedade "Text" da TextBox
+        ' Atribui o ano convertido √† propriedade "Text" da TextBox
         Combo_ANO_MOD.text = CStr(anoConvertido)
     Else
-        ' Ano inv·lido, exibe uma mensagem de erro e limpa o valor da TextBox
-        MsgBox "Digite um ano v·lido no formato 'yy'.", vbExclamation, "Ano Inv·lido"
+        ' Ano inv√°lido, exibe uma mensagem de erro e limpa o valor da TextBox
+        MsgBox "Digite um ano v√°lido no formato 'yy'.", vbExclamation, "Ano Inv√°lido"
         Combo_ANO_MOD.text = ""
     End If
     
@@ -1385,19 +1377,19 @@ Private Sub txt_ValorFilial_AfterUpdate()
     txt_ValorFilial.ForeColor = &HFF
 End Sub
 
-Private Sub ComboBox_OperaÁ„o_Enter()
+Private Sub ComboBox_Opera√ß√£o_Enter()
 
-    ComboBox_OperaÁ„o.BorderColor = &H8000000D
-    ComboBox_OperaÁ„o.BackColor = &H80000002
-    Label_OperaÁ„o.ForeColor = &H80000012
+    ComboBox_Opera√ß√£o.BorderColor = &H8000000D
+    ComboBox_Opera√ß√£o.BackColor = &H80000002
+    Label_Opera√ß√£o.ForeColor = &H80000012
     Frame_Dados_da_NFe.BorderColor = &H8000000D
 End Sub
 
-Private Sub ComboBox_OperaÁ„o_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub ComboBox_Opera√ß√£o_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    ComboBox_OperaÁ„o.BorderColor = &H8000000A
-    ComboBox_OperaÁ„o.BackColor = &H80000005
-    Label_OperaÁ„o.ForeColor = &H80000011
+    ComboBox_Opera√ß√£o.BorderColor = &H8000000A
+    ComboBox_Opera√ß√£o.BackColor = &H80000005
+    Label_Opera√ß√£o.ForeColor = &H80000011
 End Sub
 
 Private Sub ComboBox_OutroEnvio_Enter()
@@ -1454,7 +1446,7 @@ End Sub
 
 Private Sub N_Nfe_Exit(ByVal cancel As MSForms.ReturnBoolean)
     
-'Verifica se existem cÈlulas com o mesmo valor
+'Verifica se existem c√©lulas com o mesmo valor
 Dim vernumeronfe As Double
 Dim planilha As Worksheet
 Set planilha = ThisWorkbook.Worksheets("Entradas")
@@ -1465,8 +1457,8 @@ If N_Nfe.text = "" Then
 End If
 
 If vernumeronfe > 0 Then
-        MsgBox "N˙mero da NFe j· cadastrado!", vbCritical, "N˙mero da NFe"
-        LabelStatus = "N˙mero da NFe j· cadastrado!"
+        MsgBox "N√∫mero da NFe j√° cadastrado!", vbCritical, "N√∫mero da NFe"
+        LabelStatus = "N√∫mero da NFe j√° cadastrado!"
         N_Nfe.BorderColor = &HFF&
         N_Nfe.BackColor = &H8080FF
         Label_N_Nfe.ForeColor = &HC0&
@@ -1501,9 +1493,9 @@ End Sub
 
 Private Sub Frame_Dados_da_NFe_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    ComboBox_OperaÁ„o.BorderColor = &H8000000A
-    ComboBox_OperaÁ„o.BackColor = &H80000005
-    Label_OperaÁ„o.ForeColor = &H80000011
+    ComboBox_Opera√ß√£o.BorderColor = &H8000000A
+    ComboBox_Opera√ß√£o.BackColor = &H80000005
+    Label_Opera√ß√£o.ForeColor = &H80000011
     
     ComboBox_OutroEnvio.BorderColor = &H8000000A
     ComboBox_OutroEnvio.BackColor = &H80000005
@@ -1526,7 +1518,7 @@ Private Sub PLACA_Enter()
     PLACA.BorderColor = &H8000000D
     PLACA.BackColor = &H80000002
     Label_PLACA.ForeColor = &H80000012
-    Frame_VeÌculo.BorderColor = &H8000000D
+    Frame_Ve√≠culo.BorderColor = &H8000000D
 End Sub
 
 Private Sub PLACA_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -1541,7 +1533,7 @@ Private Sub COD_Enter()
     COD.BorderColor = &H8000000D
     COD.BackColor = &H80000002
     Label_COD.ForeColor = &H80000012
-    Frame_VeÌculo.BorderColor = &H8000000D
+    Frame_Ve√≠culo.BorderColor = &H8000000D
 End Sub
 
 Private Sub COD_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -1556,7 +1548,7 @@ Private Sub Combo_ANO_MOD_Enter()
     Combo_ANO_MOD.BorderColor = &H8000000D
     Combo_ANO_MOD.BackColor = &H80000002
     Label_ANO_MOD.ForeColor = &H80000012
-    Frame_VeÌculo.BorderColor = &H8000000D
+    Frame_Ve√≠culo.BorderColor = &H8000000D
 End Sub
 
 Private Sub Combo_ANO_MOD_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -1571,7 +1563,7 @@ Private Sub ComboBox_COR_Enter()
     ComboBox_COR.BorderColor = &H8000000D
     ComboBox_COR.BackColor = &H80000002
     Label_COR.ForeColor = &H80000012
-    Frame_VeÌculo.BorderColor = &H8000000D
+    Frame_Ve√≠culo.BorderColor = &H8000000D
 End Sub
 
 Private Sub ComboBox_COR_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -1581,19 +1573,19 @@ Private Sub ComboBox_COR_Exit(ByVal cancel As MSForms.ReturnBoolean)
     Label_COR.ForeColor = &H80000011
 End Sub
 
-Private Sub ComboBox_VEÕCULO_Enter()
+Private Sub ComboBox_VE√çCULO_Enter()
 
-    ComboBox_VEÕCULO.BorderColor = &H8000000D
-    ComboBox_VEÕCULO.BackColor = &H80000002
-    Label_VEÕCULO.ForeColor = &H80000012
-    Frame_VeÌculo.BorderColor = &H8000000D
+    ComboBox_VE√çCULO.BorderColor = &H8000000D
+    ComboBox_VE√çCULO.BackColor = &H80000002
+    Label_VE√çCULO.ForeColor = &H80000012
+    Frame_Ve√≠culo.BorderColor = &H8000000D
 End Sub
 
-Private Sub ComboBox_VEÕCULO_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub ComboBox_VE√çCULO_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    ComboBox_VEÕCULO.BorderColor = &H8000000A
-    ComboBox_VEÕCULO.BackColor = &H80000005
-    Label_VEÕCULO.ForeColor = &H80000011
+    ComboBox_VE√çCULO.BorderColor = &H8000000A
+    ComboBox_VE√çCULO.BackColor = &H80000005
+    Label_VE√çCULO.ForeColor = &H80000011
 End Sub
 
 Private Sub ListBoxLista_Change()
@@ -1606,7 +1598,7 @@ Private Sub ListBoxLista_Change()
     On Error GoTo TrataErro
 
     '==========================================================
-    ' VALIDA«’ES
+    ' VALIDA√á√ïES
     '==========================================================
     If Me.ListBoxLista.ListCount = 0 Then Exit Sub
     If Me.ListBoxLista.ListIndex < 0 Then Exit Sub
@@ -1616,7 +1608,7 @@ Private Sub ListBoxLista_Change()
     ' Coluna 0 = Nome da planilha de origem
     TabelaOrigem = Trim$(CStr(Me.ListBoxLista.List(linha, 0)))
 
-    ' Coluna 12 = N˙mero real da linha na planilha
+    ' Coluna 12 = N√∫mero real da linha na planilha
     NumeroLinhaPlanilha = CLng(Val(Me.ListBoxLista.List(linha, 12)))
 
     If NumeroLinhaPlanilha < 2 Then Exit Sub
@@ -1641,7 +1633,7 @@ Private Sub ListBoxLista_Change()
                 Me.ListBoxLista, _
                 linha
 
-            ' A planilha Entradas n„o possui chave na coluna L
+            ' A planilha Entradas n√£o possui chave na coluna L
             Me.TextBoxChaveDeAcessoFilial.value = vbNullString
 
         '------------------------------------------------------
@@ -1662,19 +1654,19 @@ Private Sub ListBoxLista_Change()
             '==================================================
             ' CHAVE DE ACESSO DA NFe - COLUNA L
             '
-            ' Õndice 13 da ListBox corresponde ‡ coluna L
+            ' √çndice 13 da ListBox corresponde √† coluna L
             ' da planilha Entradas Filial
             '==================================================
             Me.TextBoxChaveDeAcessoFilial.value = _
                 CStr(Me.ListBoxLista.List(linha, 13))
 
         '------------------------------------------------------
-        ' ORIGEM N√O IDENTIFICADA
+        ' ORIGEM N√ÉO IDENTIFICADA
         '------------------------------------------------------
         Case Else
 
             MsgBox _
-                "A tabela de origem n„o foi identificada." & _
+                "A tabela de origem n√£o foi identificada." & _
                 vbCrLf & vbCrLf & _
                 "Origem encontrada: " & TabelaOrigem, _
                 vbExclamation, _
@@ -1685,14 +1677,14 @@ Private Sub ListBoxLista_Change()
     End Select
 
     '==========================================================
-    ' SELECIONAR A C…LULA DA COLUNA A NA LINHA DO REGISTRO
+    ' SELECIONAR A C√âLULA DA COLUNA A NA LINHA DO REGISTRO
     '==========================================================
     Set ws = ThisWorkbook.Worksheets(TabelaOrigem)
 
     ' Ativa a planilha correspondente
     ws.Activate
 
-    ' Seleciona somente a cÈlula da coluna A
+    ' Seleciona somente a c√©lula da coluna A
     ' na linha original do registro pesquisado
     Application.GoTo _
         Reference:=ws.Cells(NumeroLinhaPlanilha, 1), _
@@ -1732,7 +1724,7 @@ Private Sub ListBoxLista2_Change()
     On Error GoTo TrataErro
 
     '==========================================================
-    ' VALIDA«’ES
+    ' VALIDA√á√ïES
     '==========================================================
     If Me.ListBoxLista2.ListCount = 0 Then Exit Sub
     If Me.ListBoxLista2.ListIndex < 0 Then Exit Sub
@@ -1742,7 +1734,7 @@ Private Sub ListBoxLista2_Change()
     ' Coluna 0 = Nome da planilha de origem
     TabelaOrigem = Trim$(CStr(Me.ListBoxLista2.List(linha, 0)))
 
-    ' Coluna 12 = N˙mero real da linha na planilha
+    ' Coluna 12 = N√∫mero real da linha na planilha
     NumeroLinhaPlanilha = CLng(Val(Me.ListBoxLista2.List(linha, 12)))
 
     If NumeroLinhaPlanilha < 2 Then Exit Sub
@@ -1767,7 +1759,7 @@ Private Sub ListBoxLista2_Change()
                 Me.ListBoxLista2, _
                 linha
 
-            ' A planilha Entradas n„o possui coluna L
+            ' A planilha Entradas n√£o possui coluna L
             Me.TextBoxChaveDeAcessoFilial.value = vbNullString
 
         '------------------------------------------------------
@@ -1788,19 +1780,19 @@ Private Sub ListBoxLista2_Change()
             '==================================================
             ' CHAVE DE ACESSO DA NFe - COLUNA L
             '
-            ' Õndice 13 da ListBox corresponde ‡ coluna L
+            ' √çndice 13 da ListBox corresponde √† coluna L
             ' da planilha Entradas Filial
             '==================================================
             Me.TextBoxChaveDeAcessoFilial.value = _
                 CStr(Me.ListBoxLista2.List(linha, 13))
 
         '------------------------------------------------------
-        ' ORIGEM N√O IDENTIFICADA
+        ' ORIGEM N√ÉO IDENTIFICADA
         '------------------------------------------------------
         Case Else
 
             MsgBox _
-                "A tabela de origem n„o foi identificada." & _
+                "A tabela de origem n√£o foi identificada." & _
                 vbCrLf & vbCrLf & _
                 "Origem encontrada: " & TabelaOrigem, _
                 vbExclamation, _
@@ -1811,14 +1803,14 @@ Private Sub ListBoxLista2_Change()
     End Select
 
     '==========================================================
-    ' SELECIONAR A C…LULA DA COLUNA A NA LINHA DO REGISTRO
+    ' SELECIONAR A C√âLULA DA COLUNA A NA LINHA DO REGISTRO
     '==========================================================
     Set ws = ThisWorkbook.Worksheets(TabelaOrigem)
 
     ' Ativa a planilha correspondente
     ws.Activate
 
-    ' Seleciona somente a cÈlula da coluna A
+    ' Seleciona somente a c√©lula da coluna A
     ' na linha original do registro pesquisado
     Application.GoTo _
         Reference:=ws.Cells(NumeroLinhaPlanilha, 1), _
@@ -1838,21 +1830,21 @@ TrataErro:
 
 End Sub
 
-Private Sub Frame_VeÌculo_Enter()
+Private Sub Frame_Ve√≠culo_Enter()
 
-    Frame_VeÌculo.ForeColor = &H8000000D
-    Frame_VeÌculo.BorderColor = &H8000000D
+    Frame_Ve√≠culo.ForeColor = &H8000000D
+    Frame_Ve√≠culo.BorderColor = &H8000000D
 End Sub
 
-Private Sub Frame_VeÌculo_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub Frame_Ve√≠culo_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
     COD.BorderColor = &H8000000A
     COD.BackColor = &H80000005
     Label_COD.ForeColor = &H80000011
         
-    ComboBox_VEÕCULO.BorderColor = &H8000000A
-    ComboBox_VEÕCULO.BackColor = &H80000005
-    Label_VEÕCULO.ForeColor = &H80000011
+    ComboBox_VE√çCULO.BorderColor = &H8000000A
+    ComboBox_VE√çCULO.BackColor = &H80000005
+    Label_VE√çCULO.ForeColor = &H80000011
     
     PLACA.BorderColor = &H8000000A
     PLACA.BackColor = &H80000005
@@ -1866,8 +1858,8 @@ Private Sub Frame_VeÌculo_Exit(ByVal cancel As MSForms.ReturnBoolean)
     Combo_ANO_MOD.BackColor = &H80000005
     Label_ANO_MOD.ForeColor = &H80000011
     
-    Frame_VeÌculo.BorderColor = &H8000000A
-    Frame_VeÌculo.ForeColor = &H8000000A
+    Frame_Ve√≠culo.BorderColor = &H8000000A
+    Frame_Ve√≠culo.ForeColor = &H8000000A
 End Sub
 
 Private Sub Data_Enter()
@@ -2002,28 +1994,28 @@ Private Sub Frame_Pesquisa_Exit(ByVal cancel As MSForms.ReturnBoolean)
     Frame_Pesquisa.BorderColor = &H8000000A
 End Sub
 
-Private Sub Frame_AÁıes_Enter()
+Private Sub Frame_A√ß√µes_Enter()
 
-    Frame_AÁıes.ForeColor = &H8000000D
-    Frame_AÁıes.BorderColor = &H8000000D
+    Frame_A√ß√µes.ForeColor = &H8000000D
+    Frame_A√ß√µes.BorderColor = &H8000000D
 End Sub
 
-Private Sub Frame_AÁıes_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub Frame_A√ß√µes_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    Frame_AÁıes.ForeColor = &H8000000A
-    Frame_AÁıes.BorderColor = &H8000000A
+    Frame_A√ß√µes.ForeColor = &H8000000A
+    Frame_A√ß√µes.BorderColor = &H8000000A
 End Sub
 
-Private Sub Frame_AÁıesFilial_Enter()
+Private Sub Frame_A√ß√µesFilial_Enter()
 
-    Frame_AÁıesFilial.ForeColor = &H8000000D
-    Frame_AÁıesFilial.BorderColor = &H8000000D
+    Frame_A√ß√µesFilial.ForeColor = &H8000000D
+    Frame_A√ß√µesFilial.BorderColor = &H8000000D
 End Sub
 
-Private Sub Frame_AÁıesFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub Frame_A√ß√µesFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    Frame_AÁıesFilial.ForeColor = &H8000000A
-    Frame_AÁıesFilial.BorderColor = &H8000000A
+    Frame_A√ß√µesFilial.ForeColor = &H8000000A
+    Frame_A√ß√µesFilial.BorderColor = &H8000000A
 End Sub
 
 Private Sub FrameMenu_Enter()
@@ -2053,19 +2045,19 @@ Private Sub FrameMenu_Exit(ByVal cancel As MSForms.ReturnBoolean)
     ListBoxLista2.BackColor = &H80000005
 End Sub
 
-Private Sub ComboBox_OperaÁ„oFilial_Enter()
+Private Sub ComboBox_Opera√ß√£oFilial_Enter()
 
-    ComboBox_OperaÁ„oFilial.BorderColor = &H8000000D
-    ComboBox_OperaÁ„oFilial.BackColor = &H80000002
-    Label_OperaÁ„oFilial.ForeColor = &H80000012
+    ComboBox_Opera√ß√£oFilial.BorderColor = &H8000000D
+    ComboBox_Opera√ß√£oFilial.BackColor = &H80000002
+    Label_Opera√ß√£oFilial.ForeColor = &H80000012
     Frame_Dados_da_NFeFilial.BorderColor = &H8000000D
 End Sub
 
-Private Sub ComboBox_OperaÁ„oFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub ComboBox_Opera√ß√£oFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    ComboBox_OperaÁ„oFilial.BorderColor = &H8000000A
-    ComboBox_OperaÁ„oFilial.BackColor = &H80000005
-    Label_OperaÁ„oFilial.ForeColor = &H80000011
+    ComboBox_Opera√ß√£oFilial.BorderColor = &H8000000A
+    ComboBox_Opera√ß√£oFilial.BackColor = &H80000005
+    Label_Opera√ß√£oFilial.ForeColor = &H80000011
 End Sub
 
 Private Sub N_NfeFilial_Enter()
@@ -2078,7 +2070,7 @@ End Sub
 
 Private Sub N_NfeFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-'Verifica se existem cÈlulas com o mesmo valor
+'Verifica se existem c√©lulas com o mesmo valor
 Dim vernumeronfe As Double
 Dim planilha As Worksheet
 Set planilha = ThisWorkbook.Worksheets("Entradas Filial")
@@ -2089,8 +2081,8 @@ If N_NfeFilial.text = "" Then
 End If
 
 If vernumeronfe > 0 Then
-        MsgBox "N˙mero da NFe j· cadastrado!", vbCritical, "N˙mero da NFe"
-        LabelStatus = "N˙mero da NFe j· cadastrado!"
+        MsgBox "N√∫mero da NFe j√° cadastrado!", vbCritical, "N√∫mero da NFe"
+        LabelStatus = "N√∫mero da NFe j√° cadastrado!"
         N_NfeFilial.BorderColor = &HFF&
         N_NfeFilial.BackColor = &H8080FF
         N_NfeFilial.ForeColor = &HC0&
@@ -2125,9 +2117,9 @@ End Sub
 
 Private Sub Frame_Dados_da_NFeFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    ComboBox_OperaÁ„oFilial.BorderColor = &H8000000A
-    ComboBox_OperaÁ„oFilial.BackColor = &H80000005
-    Label_OperaÁ„oFilial.ForeColor = &H80000011
+    ComboBox_Opera√ß√£oFilial.BorderColor = &H8000000A
+    ComboBox_Opera√ß√£oFilial.BackColor = &H80000005
+    Label_Opera√ß√£oFilial.ForeColor = &H80000011
 
     N_NfeFilial.BorderColor = &H8000000A
     N_NfeFilial.BackColor = &H80000005
@@ -2146,7 +2138,7 @@ Private Sub PLACAFilial_Enter()
     PLACAFilial.BorderColor = &H8000000D
     PLACAFilial.BackColor = &H80000002
     Label_PLACAFilial.ForeColor = &H80000012
-    Frame_VeÌculoFilial.BorderColor = &H8000000D
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000D
 End Sub
 
 Private Sub PLACAFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -2161,7 +2153,7 @@ Private Sub CODFilial_Enter()
     CODFilial.BorderColor = &H8000000D
     CODFilial.BackColor = &H80000002
     Label_CODFilial.ForeColor = &H80000012
-    Frame_VeÌculoFilial.BorderColor = &H8000000D
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000D
 End Sub
 
 Private Sub CODFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -2176,7 +2168,7 @@ Private Sub Combo_ANO_MODFilial_Enter()
     Combo_ANO_MODFilial.BorderColor = &H8000000D
     Combo_ANO_MODFilial.BackColor = &H80000002
     Label_ANO_MODFilial.ForeColor = &H80000012
-    Frame_VeÌculoFilial.BorderColor = &H8000000D
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000D
 End Sub
 
 Private Sub Combo_ANO_MODFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -2191,7 +2183,7 @@ Private Sub ComboBox_CORFilial_Enter()
     ComboBox_CORFilial.BorderColor = &H8000000D
     ComboBox_CORFilial.BackColor = &H80000002
     Label_CORFilial.ForeColor = &H80000012
-    Frame_VeÌculoFilial.BorderColor = &H8000000D
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000D
 End Sub
 
 Private Sub ComboBox_CORFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
@@ -2201,40 +2193,40 @@ Private Sub ComboBox_CORFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
     Label_CORFilial.ForeColor = &H80000011
 End Sub
 
-Private Sub ComboBox_VEÕCULOFilial_Enter()
+Private Sub ComboBox_VE√çCULOFilial_Enter()
 
-    ComboBox_VEÕCULOFilial.BorderColor = &H8000000D
-    ComboBox_VEÕCULOFilial.BackColor = &H80000002
-    Label_VEÕCULOFilial.ForeColor = &H80000012
-    Frame_VeÌculoFilial.BorderColor = &H8000000D
+    ComboBox_VE√çCULOFilial.BorderColor = &H8000000D
+    ComboBox_VE√çCULOFilial.BackColor = &H80000002
+    Label_VE√çCULOFilial.ForeColor = &H80000012
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000D
 End Sub
 
-Private Sub ComboBox_VEÕCULOFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub ComboBox_VE√çCULOFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
-    ComboBox_VEÕCULOFilial.BorderColor = &H8000000A
-    ComboBox_VEÕCULOFilial.BackColor = &H80000005
-    Label_VEÕCULOFilial.ForeColor = &H80000011
+    ComboBox_VE√çCULOFilial.BorderColor = &H8000000A
+    ComboBox_VE√çCULOFilial.BackColor = &H80000005
+    Label_VE√çCULOFilial.ForeColor = &H80000011
 End Sub
 
-Private Sub Frame_VeÌculoFilial_Enter()
+Private Sub Frame_Ve√≠culoFilial_Enter()
 
-    Frame_VeÌculoFilial.ForeColor = &H8000000D
-    Frame_VeÌculoFilial.BorderColor = &H8000000D
+    Frame_Ve√≠culoFilial.ForeColor = &H8000000D
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000D
     
     TextBoxChaveDeAcessoFilial.BorderColor = &H8000000A
     TextBoxChaveDeAcessoFilial.BackColor = &H80000005
     LabelChaveDeAcessoFilial.ForeColor = &H80000011
 End Sub
 
-Private Sub Frame_VeÌculoFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
+Private Sub Frame_Ve√≠culoFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
 
     CODFilial.BorderColor = &H8000000A
     CODFilial.BackColor = &H80000005
     Label_CODFilial.ForeColor = &H80000011
         
-    ComboBox_VEÕCULOFilial.BorderColor = &H8000000A
-    ComboBox_VEÕCULOFilial.BackColor = &H80000005
-    Label_VEÕCULOFilial.ForeColor = &H80000011
+    ComboBox_VE√çCULOFilial.BorderColor = &H8000000A
+    ComboBox_VE√çCULOFilial.BackColor = &H80000005
+    Label_VE√çCULOFilial.ForeColor = &H80000011
     
     PLACAFilial.BorderColor = &H8000000A
     PLACAFilial.BackColor = &H80000005
@@ -2248,8 +2240,8 @@ Private Sub Frame_VeÌculoFilial_Exit(ByVal cancel As MSForms.ReturnBoolean)
     Combo_ANO_MODFilial.BackColor = &H80000005
     Label_ANO_MODFilial.ForeColor = &H80000011
     
-    Frame_VeÌculoFilial.BorderColor = &H8000000A
-    Frame_VeÌculoFilial.ForeColor = &H8000000A
+    Frame_Ve√≠culoFilial.BorderColor = &H8000000A
+    Frame_Ve√≠culoFilial.ForeColor = &H8000000A
 End Sub
 
 Private Sub DataFilial_Enter()
@@ -2349,54 +2341,54 @@ Private Sub PLACA_AfterUpdate()
     Me.PLACA = UCase(Me.PLACA)
 End Sub
 
-Private Function SÛN˙meros(l As IReturnInteger)
+Private Function S√≥N√∫meros(l As IReturnInteger)
     Select Case l
         Case Asc("0") To Asc("9")
-            SÛN˙meros = l
+            S√≥N√∫meros = l
         Case Else
-            SÛN˙meros = 0
-            MsgBox "Favor inserir apenas n˙meros!", vbExclamation, "CAMPO TIPO N⁄MERO"
+            S√≥N√∫meros = 0
+            MsgBox "Favor inserir apenas n√∫meros!", vbExclamation, "CAMPO TIPO N√öMERO"
     End Select
 End Function
 
 Private Sub N_Nfe_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub UN_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub COD_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub txt_Valor_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub N_NfeFilial_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub UNFilial_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub CODFilial_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub txt_ValorFilial_KeyPress(ByVal KeyAscii As MSForms.ReturnInteger)
 
-    KeyAscii = SÛN˙meros(KeyAscii)
+    KeyAscii = S√≥N√∫meros(KeyAscii)
 End Sub
 
 Private Sub CommandButtonCelEsquerda_MouseMove(ByVal Button As Integer, ByVal Shift As Integer, ByVal x As Single, ByVal Y As Single)
@@ -2476,26 +2468,26 @@ End Sub
 
 Private Sub CommandButtonCelEsquerda_Click()
     UF_NavegarCelula Me, 0, -1
-    Me.LabelConteudoCÈlula.BorderStyle = fmBorderStyleSingle
-    Me.LabelConteudoCÈlula.BorderColor = &HFF&
+    Me.LabelConteudoC√©lula.BorderStyle = fmBorderStyleSingle
+    Me.LabelConteudoC√©lula.BorderColor = &HFF&
 End Sub
 
 Private Sub CommandButtonCelDireita_Click()
     UF_NavegarCelula Me, 0, 1
-    Me.LabelConteudoCÈlula.BorderStyle = fmBorderStyleSingle
-    Me.LabelConteudoCÈlula.BorderColor = &HFF&
+    Me.LabelConteudoC√©lula.BorderStyle = fmBorderStyleSingle
+    Me.LabelConteudoC√©lula.BorderColor = &HFF&
 End Sub
 
 Private Sub CommandButtonCelAcima_Click()
     UF_NavegarCelula Me, -1, 0
-    Me.LabelConteudoCÈlula.BorderStyle = fmBorderStyleSingle
-    Me.LabelConteudoCÈlula.BorderColor = &HFF&
+    Me.LabelConteudoC√©lula.BorderStyle = fmBorderStyleSingle
+    Me.LabelConteudoC√©lula.BorderColor = &HFF&
 End Sub
 
 Private Sub CommandButtonCelAbaixo_Click()
     UF_NavegarCelula Me, 1, 0
-    Me.LabelConteudoCÈlula.BorderStyle = fmBorderStyleSingle
-    Me.LabelConteudoCÈlula.BorderColor = &HFF&
+    Me.LabelConteudoC√©lula.BorderStyle = fmBorderStyleSingle
+    Me.LabelConteudoC√©lula.BorderColor = &HFF&
 End Sub
 
 Private Sub CommandButtonCelCopiar_Click()

@@ -9,7 +9,7 @@ Private mQuantidadeErros As Long
 Private mQuantidadeAvisos As Long
 
 '===============================================================================
-'CARREGAR UMA ⁄NICA VEZ E PREENCHER OS CONTROLES EXISTENTES
+'CARREGAR UMA √öNICA VEZ E PREENCHER OS CONTROLES EXISTENTES
 '===============================================================================
 Public Function CarregarXMLNFe( _
     ByVal formulario As Object, _
@@ -31,17 +31,17 @@ Public Function CarregarXMLNFe( _
     arquivoXML = SelecionarArquivoXML()
 
     If arquivoXML = vbNullString Then
-        MsgBox "A seleÁ„o do arquivo XML foi cancelada." & vbCrLf & _
-               "A NF-e n„o ser· gravada.", _
-               vbExclamation, "ValidaÁ„o do XML"
+        MsgBox "A sele√ß√£o do arquivo XML foi cancelada." & vbCrLf & _
+               "A NF-e n√£o ser√° gravada.", _
+               vbExclamation, "Valida√ß√£o do XML"
         Exit Function
     End If
 
     Set xmlDoc = CriarDocumentoXML()
 
     If xmlDoc Is Nothing Then
-        MsgBox "N„o foi possÌvel iniciar o componente de leitura do XML.", _
-               vbCritical, "ValidaÁ„o do XML"
+        MsgBox "N√£o foi poss√≠vel iniciar o componente de leitura do XML.", _
+               vbCritical, "Valida√ß√£o do XML"
         Exit Function
     End If
 
@@ -53,11 +53,11 @@ Public Function CarregarXMLNFe( _
         .SetProperty "ProhibitDTD", True
         .SetProperty "SelectionLanguage", "XPath"
 
-        '⁄nica leitura do arquivo em disco.
+        '√önica leitura do arquivo em disco.
         If Not .Load(arquivoXML) Then
-            MsgBox "N„o foi possÌvel carregar o arquivo XML." & vbCrLf & _
+            MsgBox "N√£o foi poss√≠vel carregar o arquivo XML." & vbCrLf & _
                    "Motivo: " & .parseError.reason, _
-                   vbCritical, "ValidaÁ„o do XML"
+                   vbCritical, "Valida√ß√£o do XML"
             Exit Function
         End If
 
@@ -67,7 +67,7 @@ Public Function CarregarXMLNFe( _
 
     If grupos.length <> 1 Then
         MsgBox "Selecione um XML contendo exatamente uma NF-e (grupo infNFe).", _
-               vbCritical, "ValidaÁ„o do XML"
+               vbCritical, "Valida√ß√£o do XML"
         Exit Function
     End If
 
@@ -82,8 +82,8 @@ Public Function CarregarXMLNFe( _
     If UCase$(Left$(idInfNFe, 3)) <> "NFE" Or _
        Len(chave) <> 44 Or SomenteDigitos(chave) <> chave Then
 
-        MsgBox "O atributo infNFe/@Id deve conter NFe seguido de 44 dÌgitos.", _
-               vbCritical, "ValidaÁ„o do XML"
+        MsgBox "O atributo infNFe/@Id deve conter NFe seguido de 44 d√≠gitos.", _
+               vbCritical, "Valida√ß√£o do XML"
         Exit Function
 
     End If
@@ -91,19 +91,19 @@ Public Function CarregarXMLNFe( _
     If Len(numero) = 0 Or Len(numero) > 9 Or _
        SomenteDigitos(numero) <> numero Then
 
-        MsgBox "O grupo ide/nNF est· ausente ou contÈm um n˙mero inv·lido.", _
-               vbCritical, "ValidaÁ„o do XML"
+        MsgBox "O grupo ide/nNF est√° ausente ou cont√©m um n√∫mero inv√°lido.", _
+               vbCritical, "Valida√ß√£o do XML"
         Exit Function
 
     End If
 
     If Val(numero) <= 0 Then
-        MsgBox "O n˙mero da NF-e deve ser maior que zero.", _
-               vbCritical, "ValidaÁ„o do XML"
+        MsgBox "O n√∫mero da NF-e deve ser maior que zero.", _
+               vbCritical, "Valida√ß√£o do XML"
         Exit Function
     End If
 
-    'A chave permanece como texto, sem convers„o numÈrica.
+    'A chave permanece como texto, sem convers√£o num√©rica.
     formulario.TextBoxChaveDeAcesso.value = chave
     formulario.TextBox_N_Saida.value = numero
 
@@ -118,15 +118,15 @@ TratarErro:
 
     MsgBox "Ocorreu um erro durante a leitura do XML." & vbCrLf & _
            "Erro " & Err.Number & ": " & Err.Description, _
-           vbCritical, "ValidaÁ„o do XML"
+           vbCritical, "Valida√ß√£o do XML"
 
 End Function
 
 '===============================================================================
-'VALIDAR O DOCUMENTO J¡ CARREGADO
+'VALIDAR O DOCUMENTO J√Å CARREGADO
 '
-'A chamada antiga ValidarXMLNFe(Me) tambÈm permanece disponÌvel.
-'Quando o documento È informado, n„o ocorre nova leitura do arquivo.
+'A chamada antiga ValidarXMLNFe(Me) tamb√©m permanece dispon√≠vel.
+'Quando o documento √© informado, n√£o ocorre nova leitura do arquivo.
 '===============================================================================
 Public Function ValidarXMLNFe( _
     ByVal formulario As Object, _
@@ -168,9 +168,9 @@ Public Function ValidarXMLNFe( _
     Set infNFe = xmlDoc.SelectSingleNode("//*[local-name()='infNFe']")
 
     If infNFe Is Nothing Then
-        MsgBox "O arquivo selecionado n„o contÈm o grupo infNFe." & vbCrLf & _
-               "O arquivo n„o foi reconhecido como uma NF-e v·lida.", _
-               vbCritical, "ValidaÁ„o do XML"
+        MsgBox "O arquivo selecionado n√£o cont√©m o grupo infNFe." & vbCrLf & _
+               "O arquivo n√£o foi reconhecido como uma NF-e v√°lida.", _
+               vbCritical, "Valida√ß√£o do XML"
         Exit Function
     End If
 
@@ -181,13 +181,13 @@ Public Function ValidarXMLNFe( _
 
     AdicionarResultado _
         "Tipo da NF-e - tpNF", _
-        "1 - SaÌda", _
+        "1 - Sa√≠da", _
         DescricaoTipoNF(tpNFXML), _
         Trim$(tpNFXML) = "1", _
-        "O formul·rio de saÌdas somente aceita NF-e com tpNF igual a 1."
+        "O formul√°rio de sa√≠das somente aceita NF-e com tpNF igual a 1."
 
     AdicionarResultado _
-        "Chave de acesso no formul·rio", _
+        "Chave de acesso no formul√°rio", _
         ObterValorControle(formulario, "TextBoxChaveDeAcesso"), _
         RemoverPrefixoNFe(TextoAtributoXML(infNFe, "Id")), _
         StrComp(ObterValorControle(formulario, "TextBoxChaveDeAcesso"), _
@@ -199,7 +199,7 @@ Public Function ValidarXMLNFe( _
         infNFe, "./*[local-name()='ide']/*[local-name()='nNF']")
 
     AdicionarResultado _
-        "N˙mero da NF-e - nNF", _
+        "N√∫mero da NF-e - nNF", _
         ObterValorControle(formulario, "TextBox_N_Saida"), _
         numeroNFeXML, _
         NumerosNFeIguais( _
@@ -221,11 +221,11 @@ Public Function ValidarXMLNFe( _
     If itemNFe Is Nothing Then
 
         AdicionarResultado _
-            "CÛdigo do produto - cProd", _
+            "C√≥digo do produto - cProd", _
             ObterValorControle(formulario, "COD"), _
             ListaCodigosProdutos(xmlDoc), _
             False, _
-            "N„o foi localizado no XML um item com o cÛdigo informado."
+            "N√£o foi localizado no XML um item com o c√≥digo informado."
 
         AdicionarDependenciasNaoValidadas
 
@@ -235,7 +235,7 @@ Public Function ValidarXMLNFe( _
             itemNFe, "./*[local-name()='prod']/*[local-name()='cProd']")
 
         AdicionarResultado _
-            "CÛdigo do produto - cProd", _
+            "C√≥digo do produto - cProd", _
             ObterValorControle(formulario, "COD"), _
             codigoProdutoXML, _
             StrComp(Trim$(ObterValorControle(formulario, "COD")), _
@@ -248,11 +248,11 @@ Public Function ValidarXMLNFe( _
             itemNFe, "./*[local-name()='prod']/*[local-name()='CFOP']")
 
         ValidarOperacaoECFOP _
-            ObterValorControle(formulario, "ComboBox_OperaÁ„o"), _
+            ObterValorControle(formulario, "ComboBox_Opera√ß√£o"), _
             cfopXML, naturezaOperacaoXML
 
         ValidarTransferenciaEntreEstabelecimentos _
-            xmlDoc, ObterValorControle(formulario, "ComboBox_OperaÁ„o"), cfopXML
+            xmlDoc, ObterValorControle(formulario, "ComboBox_Opera√ß√£o"), cfopXML
 
         ValidarBeneficioFiscal itemNFe, cfopXML
 
@@ -263,7 +263,7 @@ Public Function ValidarXMLNFe( _
                 "./*[local-name()='prod']/*[local-name()='vProd']"), _
             TOLERANCIA_MOEDA
 
-        ValidarICMSPorCST formulario, itemNFe
+        ValidarICMSPorCST formulario, itemNFe, cfopXML
         ValidarPISeCOFINSPorCST formulario, itemNFe
 
     End If
@@ -283,10 +283,10 @@ Saida:
 
 TratarErro:
 
-    MsgBox "Ocorreu um erro durante a validaÁ„o do XML." & _
+    MsgBox "Ocorreu um erro durante a valida√ß√£o do XML." & _
            vbCrLf & vbCrLf & _
            "Erro " & Err.Number & ": " & Err.Description, _
-           vbCritical, "ValidaÁ„o do XML"
+           vbCritical, "Valida√ß√£o do XML"
 
     ValidarXMLNFe = False
     Resume Saida
@@ -294,7 +294,7 @@ TratarErro:
 End Function
 
 '===============================================================================
-'ESTRUTURA, MODELO, AMBIENTE, AUTORIZA«√O E CHAVE
+'ESTRUTURA, MODELO, AMBIENTE, AUTORIZA√á√ÉO E CHAVE
 '===============================================================================
 Private Sub ValidarEstruturaEAutorizacao( _
     ByVal xmlDoc As Object, _
@@ -328,9 +328,9 @@ Private Sub ValidarEstruturaEAutorizacao( _
 
     AdicionarResultado _
         "Ambiente da NF-e - tpAmb", _
-        "1 - ProduÁ„o", DescricaoAmbiente(ambienteXML), _
+        "1 - Produ√ß√£o", DescricaoAmbiente(ambienteXML), _
         Trim$(ambienteXML) = "1", _
-        "XML de homologaÁ„o n„o deve ser utilizado para gravaÁ„o."
+        "XML de homologa√ß√£o n√£o deve ser utilizado para grava√ß√£o."
 
     cStatXML = TextoNoXML( _
         xmlDoc, _
@@ -343,12 +343,12 @@ Private Sub ValidarEstruturaEAutorizacao( _
         "*[local-name()='xMotivo']")
 
     AdicionarResultado _
-        "AutorizaÁ„o da NF-e - cStat", _
+        "Autoriza√ß√£o da NF-e - cStat", _
         "100 - Autorizado o uso", _
         cStatXML & IIfTexto(motivoXML <> vbNullString, _
                            " - " & motivoXML, vbNullString), _
         Trim$(cStatXML) = "100", _
-        "A NF-e deve possuir protocolo de autorizaÁ„o com cStat 100."
+        "A NF-e deve possuir protocolo de autoriza√ß√£o com cStat 100."
 
     idInfNFe = TextoAtributoXML(infNFe, "Id")
     chaveId = RemoverPrefixoNFe(idInfNFe)
@@ -362,12 +362,12 @@ Private Sub ValidarEstruturaEAutorizacao( _
         "Chave de acesso", chaveId, chaveProtocolo, _
         chaveId <> vbNullString And _
         StrComp(chaveId, chaveProtocolo, vbBinaryCompare) = 0, _
-        "A chave do protocolo deve ser igual ‡ chave do atributo Id da infNFe."
+        "A chave do protocolo deve ser igual √† chave do atributo Id da infNFe."
 
 End Sub
 
 '===============================================================================
-'OPERA«√O E CFOP
+'OPERA√á√ÉO E CFOP
 '===============================================================================
 Private Sub ValidarOperacaoECFOP( _
     ByVal operacaoFormulario As String, _
@@ -403,21 +403,21 @@ Private Sub ValidarOperacaoECFOP( _
             resultadoCorreto = cfopXML = "5102" Or cfopXML = "6102"
 
             AdicionarResultado _
-                "CFOP da operaÁ„o", esperado, cfopXML, resultadoCorreto, _
-                "OperaÁ„o selecionada: Venda."
+                "CFOP da opera√ß√£o", esperado, cfopXML, resultadoCorreto, _
+                "Opera√ß√£o selecionada: Venda."
 
             If InStr(1, naturezaNormalizada, "VENDA", vbTextCompare) = 0 Then
 
                 AdicionarAviso _
-                    "Natureza da operaÁ„o - natOp", _
-                    "DescriÁ„o relacionada ‡ venda", naturezaOperacaoXML, _
-                    "O CFOP È determinante, mas a natureza da operaÁ„o " & _
-                    "n„o contÈm a palavra Venda."
+                    "Natureza da opera√ß√£o - natOp", _
+                    "Descri√ß√£o relacionada √† venda", naturezaOperacaoXML, _
+                    "O CFOP √© determinante, mas a natureza da opera√ß√£o " & _
+                    "n√£o cont√©m a palavra Venda."
 
             Else
 
                 AdicionarResultado _
-                    "Natureza da operaÁ„o - natOp", "Venda", _
+                    "Natureza da opera√ß√£o - natOp", "Venda", _
                     naturezaOperacaoXML, True, vbNullString
 
             End If
@@ -428,21 +428,21 @@ Private Sub ValidarOperacaoECFOP( _
             resultadoCorreto = (cfopXML = "5152")
 
             AdicionarResultado _
-                "CFOP da operaÁ„o", esperado, cfopXML, resultadoCorreto, _
-                "OperaÁ„o selecionada: TransferÍncia."
+                "CFOP da opera√ß√£o", esperado, cfopXML, resultadoCorreto, _
+                "Opera√ß√£o selecionada: Transfer√™ncia."
 
             If InStr(1, naturezaNormalizada, "TRANSFER", vbTextCompare) = 0 Then
 
                 AdicionarAviso _
-                    "Natureza da operaÁ„o - natOp", _
-                    "DescriÁ„o relacionada ‡ transferÍncia", naturezaOperacaoXML, _
-                    "O CFOP È determinante, mas a natureza da operaÁ„o " & _
-                    "n„o menciona transferÍncia."
+                    "Natureza da opera√ß√£o - natOp", _
+                    "Descri√ß√£o relacionada √† transfer√™ncia", naturezaOperacaoXML, _
+                    "O CFOP √© determinante, mas a natureza da opera√ß√£o " & _
+                    "n√£o menciona transfer√™ncia."
 
             Else
 
                 AdicionarResultado _
-                    "Natureza da operaÁ„o - natOp", "TransferÍncia", _
+                    "Natureza da opera√ß√£o - natOp", "Transfer√™ncia", _
                     naturezaOperacaoXML, True, vbNullString
 
             End If
@@ -453,21 +453,21 @@ Private Sub ValidarOperacaoECFOP( _
             resultadoCorreto = (cfopXML = "5202")
 
             AdicionarResultado _
-                "CFOP da operaÁ„o", esperado, cfopXML, resultadoCorreto, _
-                "OperaÁ„o selecionada: DevoluÁ„o de compra para comercializaÁ„o."
+                "CFOP da opera√ß√£o", esperado, cfopXML, resultadoCorreto, _
+                "Opera√ß√£o selecionada: Devolu√ß√£o de compra para comercializa√ß√£o."
 
             If InStr(1, naturezaNormalizada, "DEVOLUCAO", vbTextCompare) = 0 Then
 
                 AdicionarAviso _
-                    "Natureza da operaÁ„o - natOp", _
-                    "DescriÁ„o relacionada ‡ devoluÁ„o", naturezaOperacaoXML, _
-                    "O CFOP È determinante, mas a natureza da operaÁ„o " & _
-                    "n„o menciona devoluÁ„o."
+                    "Natureza da opera√ß√£o - natOp", _
+                    "Descri√ß√£o relacionada √† devolu√ß√£o", naturezaOperacaoXML, _
+                    "O CFOP √© determinante, mas a natureza da opera√ß√£o " & _
+                    "n√£o menciona devolu√ß√£o."
 
             Else
 
                 AdicionarResultado _
-                    "Natureza da operaÁ„o - natOp", "DevoluÁ„o", _
+                    "Natureza da opera√ß√£o - natOp", "Devolu√ß√£o", _
                     naturezaOperacaoXML, True, vbNullString
 
             End If
@@ -478,38 +478,38 @@ Private Sub ValidarOperacaoECFOP( _
                 cfopXML <> vbNullString And IsNumeric(cfopXML)
 
             AdicionarResultado _
-                "CFOP da operaÁ„o", "Qualquer CFOP numÈrico", _
+                "CFOP da opera√ß√£o", "Qualquer CFOP num√©rico", _
                 cfopXML, resultadoCorreto, _
-                "A operaÁ„o foi informada como Cancelado."
+                "A opera√ß√£o foi informada como Cancelado."
 
             AdicionarAviso _
-                "ComprovaÁ„o do cancelamento", _
+                "Comprova√ß√£o do cancelamento", _
                 "XML de evento de cancelamento", "XML normal da NF-e", _
-                "O XML normal da NF-e n„o comprova o cancelamento. " & _
-                "Para comprovaÁ„o definitiva, deve ser analisado o XML do evento."
+                "O XML normal da NF-e n√£o comprova o cancelamento. " & _
+                "Para comprova√ß√£o definitiva, deve ser analisado o XML do evento."
 
         Case "DEMONSTRACAO"
 
             AdicionarAviso _
-                "CFOP da operaÁ„o", "Regra n„o cadastrada", cfopXML, _
-                "A operaÁ„o DemonstraÁ„o ainda n„o possui uma regra " & _
-                "especÌfica de CFOP."
+                "CFOP da opera√ß√£o", "Regra n√£o cadastrada", cfopXML, _
+                "A opera√ß√£o Demonstra√ß√£o ainda n√£o possui uma regra " & _
+                "espec√≠fica de CFOP."
 
         Case Else
 
             AdicionarResultado _
-                "OperaÁ„o do formul·rio", _
-                "Venda, TransferÍncia, DevoluÁ„o de compra para " & _
-                "comercializaÁ„o, Cancelado ou DemonstraÁ„o", _
+                "Opera√ß√£o do formul√°rio", _
+                "Venda, Transfer√™ncia, Devolu√ß√£o de compra para " & _
+                "comercializa√ß√£o, Cancelado ou Demonstra√ß√£o", _
                 operacaoFormulario, False, _
-                "A operaÁ„o informada n„o possui regra cadastrada."
+                "A opera√ß√£o informada n√£o possui regra cadastrada."
 
     End Select
 
 End Sub
 
 '===============================================================================
-'BENEFÕCIO FISCAL
+'BENEF√çCIO FISCAL
 '===============================================================================
 Private Sub ValidarBeneficioFiscal( _
     ByVal itemNFe As Object, _
@@ -539,88 +539,88 @@ Private Sub ValidarBeneficioFiscal( _
             If resultadoCorreto Then
 
                 observacao = _
-                    "BenefÌcio fiscal correto para o CFOP " & cfopXML & "."
+                    "Benef√≠cio fiscal correto para o CFOP " & cfopXML & "."
 
             ElseIf beneficioXML = vbNullString Then
 
                 observacao = _
-                    "A tag cBenef est· ausente ou vazia. " & _
+                    "A tag cBenef est√° ausente ou vazia. " & _
                     "Para o CFOP " & cfopXML & _
-                    ", o benefÌcio esperado È " & beneficioEsperado & "."
+                    ", o benef√≠cio esperado √© " & beneficioEsperado & "."
 
             Else
 
                 observacao = _
-                    "BenefÌcio fiscal divergente. " & _
+                    "Benef√≠cio fiscal divergente. " & _
                     "Para o CFOP " & cfopXML & _
-                    ", o benefÌcio esperado È " & beneficioEsperado & "."
+                    ", o benef√≠cio esperado √© " & beneficioEsperado & "."
 
             End If
 
             AdicionarResultado _
-                "BenefÌcio fiscal - cBenef", beneficioEsperado, _
+                "Benef√≠cio fiscal - cBenef", beneficioEsperado, _
                 beneficioXML, resultadoCorreto, observacao
 
         Case "5152"
 
-            beneficioEsperado = "SC800006"
+            beneficioEsperado = "SC800022"
 
             resultadoCorreto = _
                 StrComp(beneficioEsperado, beneficioXML, vbTextCompare) = 0
 
             If resultadoCorreto Then
 
-                observacao = "BenefÌcio fiscal correto para o CFOP 5152."
+                observacao = "Benef√≠cio fiscal correto para o CFOP 5152."
 
             ElseIf beneficioXML = vbNullString Then
 
                 observacao = _
-                    "A tag cBenef est· ausente ou vazia. " & _
-                    "Para o CFOP 5152, o benefÌcio esperado È " & _
+                    "A tag cBenef est√° ausente ou vazia. " & _
+                    "Para o CFOP 5152, o benef√≠cio esperado √© " & _
                     beneficioEsperado & "."
 
             Else
 
                 observacao = _
-                    "BenefÌcio fiscal divergente. " & _
-                    "Para o CFOP 5152, o benefÌcio esperado È " & _
+                    "Benef√≠cio fiscal divergente. " & _
+                    "Para o CFOP 5152, o benef√≠cio esperado √© " & _
                     beneficioEsperado & "."
 
             End If
 
             AdicionarResultado _
-                "BenefÌcio fiscal - cBenef", beneficioEsperado, _
+                "Benef√≠cio fiscal - cBenef", beneficioEsperado, _
                 beneficioXML, resultadoCorreto, observacao
 
         Case "5202"
 
-            beneficioEsperado = "N„o informado"
+            beneficioEsperado = "N√£o informado"
             resultadoCorreto = (beneficioXML = vbNullString)
 
             If resultadoCorreto Then
 
                 observacao = _
-                    "BenefÌcio fiscal corretamente n„o informado " & _
+                    "Benef√≠cio fiscal corretamente n√£o informado " & _
                     "para o CFOP 5202."
 
             Else
 
                 observacao = _
-                    "O CFOP 5202 n„o deve possuir benefÌcio fiscal. " & _
-                    "O XML contÈm cBenef = " & beneficioXML & "."
+                    "O CFOP 5202 n√£o deve possuir benef√≠cio fiscal. " & _
+                    "O XML cont√©m cBenef = " & beneficioXML & "."
 
             End If
 
             AdicionarResultado _
-                "BenefÌcio fiscal - cBenef", beneficioEsperado, _
+                "Benef√≠cio fiscal - cBenef", beneficioEsperado, _
                 beneficioXML, resultadoCorreto, observacao
 
         Case Else
 
             AdicionarInformativo _
-                "BenefÌcio fiscal - cBenef", "Regra n„o cadastrada", _
-                beneficioXML, "N√O VALIDADO", _
-                "N„o existe regra de benefÌcio fiscal cadastrada para o CFOP " & _
+                "Benef√≠cio fiscal - cBenef", "Regra n√£o cadastrada", _
+                beneficioXML, "N√ÉO VALIDADO", _
+                "N√£o existe regra de benef√≠cio fiscal cadastrada para o CFOP " & _
                 IIfTexto(cfopXML = vbNullString, "(ausente)", cfopXML) & "."
 
     End Select
@@ -628,7 +628,7 @@ Private Sub ValidarBeneficioFiscal( _
 End Sub
 
 '===============================================================================
-'TRANSFER NCIA ENTRE ESTABELECIMENTOS
+'TRANSFER√äNCIA ENTRE ESTABELECIMENTOS
 '===============================================================================
 Private Sub ValidarTransferenciaEntreEstabelecimentos( _
     ByVal xmlDoc As Object, _
@@ -669,15 +669,15 @@ Private Sub ValidarTransferenciaEntreEstabelecimentos( _
         raizEmitente = raizDestinatario
 
     AdicionarResultado _
-        "Raiz dos CNPJs na transferÍncia", _
+        "Raiz dos CNPJs na transfer√™ncia", _
         FormatarCNPJ(cnpjEmitente), FormatarCNPJ(cnpjDestinatario), _
         resultadoCorreto, _
-        "Na transferÍncia, emitente e destinat·rio devem pertencer ‡ mesma raiz de CNPJ."
+        "Na transfer√™ncia, emitente e destinat√°rio devem pertencer √† mesma raiz de CNPJ."
 
 End Sub
 
 '===============================================================================
-'PLACA NA DESCRI«√O DO PRODUTO
+'PLACA NA DESCRI√á√ÉO DO PRODUTO
 '===============================================================================
 Private Sub ValidarPlacaNoProduto( _
     ByVal formulario As Object, _
@@ -699,10 +699,10 @@ Private Sub ValidarPlacaNoProduto( _
     descricaoNormalizada = NormalizarAlfanumerico(descricaoProduto)
 
     AdicionarResultado _
-        "Placa na descriÁ„o - xProd", placaFormulario, descricaoProduto, _
+        "Placa na descri√ß√£o - xProd", placaFormulario, descricaoProduto, _
         placaNormalizada <> vbNullString And _
         InStr(1, descricaoNormalizada, placaNormalizada, vbTextCompare) > 0, _
-        "A placa informada deve constar na descriÁ„o do produto da NF-e."
+        "A placa informada deve constar na descri√ß√£o do produto da NF-e."
 
 End Sub
 
@@ -711,7 +711,8 @@ End Sub
 '===============================================================================
 Private Sub ValidarICMSPorCST( _
     ByVal formulario As Object, _
-    ByVal itemNFe As Object)
+    ByVal itemNFe As Object, _
+    ByVal cfopXML As String)
 
     Dim cstOriginal As String
     Dim cstNormalizado As String
@@ -734,13 +735,20 @@ Private Sub ValidarICMSPorCST( _
 
     cstNormalizado = NormalizarCST(cstOriginal)
 
+    If cfopXML = "5152" And cstNormalizado <> "41" Then
+        AdicionarResultado _
+            "ICMS - CST", "41", cstOriginal, False, _
+            "Para a transfer√™ncia interna sem equipara√ß√£o a opera√ß√£o tributada, o CST esperado √© 41."
+        Exit Sub
+    End If
+
     Select Case cstNormalizado
 
         Case "20"
 
             AdicionarResultado _
                 "ICMS - CST", "20", cstOriginal, True, _
-                "CST com reduÁ„o da base de c·lculo."
+                "CST com redu√ß√£o da base de c√°lculo."
 
             baseTexto = TextoNoXML( _
                 itemNFe, _
@@ -766,12 +774,12 @@ Private Sub ValidarICMSPorCST( _
                 itemNFe, "./*[local-name()='prod']/*[local-name()='vProd']")
 
             ValidarNumeroCampo _
-                "Base de c·lculo do ICMS - vBC", _
+                "Base de c√°lculo do ICMS - vBC", _
                 ObterValorControle(formulario, "TextBoxBaseICMS"), _
                 baseTexto, TOLERANCIA_MOEDA
 
             ValidarNumeroCampo _
-                "AlÌquota do ICMS - pICMS", _
+                "Al√≠quota do ICMS - pICMS", _
                 ObterValorControle(formulario, "ComboBox_Por"), _
                 aliquotaTexto, TOLERANCIA_ALIQUOTA
 
@@ -786,17 +794,17 @@ Private Sub ValidarICMSPorCST( _
                 esperadoBase = valorProduto * (1 - reducao / 100)
 
                 ValidarNumeroCalculado _
-                    "C·lculo da base reduzida do ICMS", _
+                    "C√°lculo da base reduzida do ICMS", _
                     esperadoBase, baseTexto, TOLERANCIA_MOEDA, _
-                    "vProd ◊ (1 - pRedBC ˜ 100)."
+                    "vProd √ó (1 - pRedBC √∑ 100)."
 
             Else
 
                 AdicionarAviso _
-                    "C·lculo da base reduzida do ICMS", _
-                    "vProd e pRedBC disponÌveis", _
+                    "C√°lculo da base reduzida do ICMS", _
+                    "vProd e pRedBC dispon√≠veis", _
                     valorProdutoTexto & " / " & reducaoTexto, _
-                    "N„o foi possÌvel conferir matematicamente a reduÁ„o da base."
+                    "N√£o foi poss√≠vel conferir matematicamente a redu√ß√£o da base."
 
             End If
 
@@ -806,17 +814,17 @@ Private Sub ValidarICMSPorCST( _
                 esperadoICMS = baseICMS * aliquotaICMS / 100
 
                 ValidarNumeroCalculado _
-                    "C·lculo interno do ICMS", _
+                    "C√°lculo interno do ICMS", _
                     esperadoICMS, icmsTexto, TOLERANCIA_MOEDA, _
-                    "vBC ◊ pICMS ˜ 100."
+                    "vBC √ó pICMS √∑ 100."
 
             Else
 
                 AdicionarAviso _
-                    "C·lculo interno do ICMS", _
-                    "vBC e pICMS disponÌveis", _
+                    "C√°lculo interno do ICMS", _
+                    "vBC e pICMS dispon√≠veis", _
                     baseTexto & " / " & aliquotaTexto, _
-                    "N„o foi possÌvel conferir matematicamente o valor do ICMS."
+                    "N√£o foi poss√≠vel conferir matematicamente o valor do ICMS."
 
             End If
 
@@ -824,19 +832,19 @@ Private Sub ValidarICMSPorCST( _
 
             AdicionarResultado _
                 "ICMS - CST", "40 ou 41", cstOriginal, True, _
-                "OperaÁ„o sem tributaÁ„o do ICMS no item."
+                "Opera√ß√£o sem tributa√ß√£o do ICMS no item."
 
             AdicionarInformativo _
                 "ICMS - valores do item", _
-                "ConferÍncia dispensada", "CST " & cstNormalizado, _
-                "SEM TRIBUTA«√O", _
-                "vBC, pICMS e vICMS n„o s„o exigidos no item para esse CST."
+                "Confer√™ncia dispensada", "CST " & cstNormalizado, _
+                "SEM TRIBUTA√á√ÉO", _
+                "vBC, pICMS e vICMS n√£o s√£o exigidos no item para esse CST."
 
         Case Else
 
             AdicionarResultado _
                 "ICMS - CST", "20, 40 ou 41", cstOriginal, False, _
-                "O CST do ICMS est· ausente ou ainda n„o possui regra cadastrada."
+                "O CST do ICMS est√° ausente ou ainda n√£o possui regra cadastrada."
 
     End Select
 
@@ -884,7 +892,7 @@ Private Sub ValidarPISPorCST( _
 
             AdicionarResultado _
                 "PIS - CST", "01", cstXMLOriginal, True, _
-                "OperaÁ„o tribut·vel. A base e o valor do PIS ser„o conferidos."
+                "Opera√ß√£o tribut√°vel. A base e o valor do PIS ser√£o conferidos."
 
             basePISXML = TextoNoXML( _
                 itemNFe, _
@@ -892,7 +900,7 @@ Private Sub ValidarPISPorCST( _
                 "//*[local-name()='vBC']")
 
             ValidarNumeroCampo _
-                "Base de c·lculo do PIS - vBC", _
+                "Base de c√°lculo do PIS - vBC", _
                 CStr(formulario.TextBoxBasePISeCOFINS.value), _
                 basePISXML, 0.005
 
@@ -913,15 +921,15 @@ Private Sub ValidarPISPorCST( _
                 DescricaoCSTSemIncidencia(cstNormalizado)
 
             AdicionarInformativo _
-                "PIS - valores", "ConferÍncia dispensada", _
-                "CST " & cstNormalizado, "SEM INCID NCIA", _
-                "A base de c·lculo e o valor do PIS n„o foram conferidos."
+                "PIS - valores", "Confer√™ncia dispensada", _
+                "CST " & cstNormalizado, "SEM INCID√äNCIA", _
+                "A base de c√°lculo e o valor do PIS n√£o foram conferidos."
 
         Case Else
 
             AdicionarResultado _
                 "PIS - CST", "01, 07 ou 08", cstXMLOriginal, False, _
-                "O CST do PIS est· ausente ou n„o est· previsto na validaÁ„o."
+                "O CST do PIS est√° ausente ou n√£o est√° previsto na valida√ß√£o."
 
     End Select
 
@@ -934,17 +942,17 @@ Private Function DescricaoCSTSemIncidencia( _
 
         Case "07"
             DescricaoCSTSemIncidencia = _
-                "OperaÁ„o isenta da contribuiÁ„o. " & _
-                "A conferÍncia dos valores foi dispensada."
+                "Opera√ß√£o isenta da contribui√ß√£o. " & _
+                "A confer√™ncia dos valores foi dispensada."
 
         Case "08"
             DescricaoCSTSemIncidencia = _
-                "OperaÁ„o sem incidÍncia da contribuiÁ„o. " & _
-                "A conferÍncia dos valores foi dispensada."
+                "Opera√ß√£o sem incid√™ncia da contribui√ß√£o. " & _
+                "A confer√™ncia dos valores foi dispensada."
 
         Case Else
             DescricaoCSTSemIncidencia = _
-                "ConferÍncia dos valores dispensada."
+                "Confer√™ncia dos valores dispensada."
 
     End Select
 
@@ -971,7 +979,7 @@ Private Sub ValidarCOFINSPorCST( _
 
             AdicionarResultado _
                 "COFINS - CST", "01", cstOriginal, True, _
-                "OperaÁ„o tribut·vel. Os valores da COFINS ser„o conferidos."
+                "Opera√ß√£o tribut√°vel. Os valores da COFINS ser√£o conferidos."
 
             baseTexto = TextoNoXML( _
                 itemNFe, _
@@ -989,7 +997,7 @@ Private Sub ValidarCOFINSPorCST( _
                 "//*[local-name()='vCOFINS']")
 
             ValidarNumeroCampo _
-                "Base de c·lculo da COFINS - vBC", _
+                "Base de c√°lculo da COFINS - vBC", _
                 ObterValorControle(formulario, "TextBoxBasePISeCOFINS"), _
                 baseTexto, TOLERANCIA_MOEDA
 
@@ -1004,9 +1012,9 @@ Private Sub ValidarCOFINSPorCST( _
                 valorCOFINSEsperado = baseCOFINS * aliquotaCOFINS / 100
 
                 ValidarNumeroCalculado _
-                    "C·lculo interno da COFINS", valorCOFINSEsperado, _
+                    "C√°lculo interno da COFINS", valorCOFINSEsperado, _
                     valorCOFINSTexto, TOLERANCIA_MOEDA, _
-                    "vBC ◊ pCOFINS ˜ 100."
+                    "vBC √ó pCOFINS √∑ 100."
 
             End If
 
@@ -1017,15 +1025,15 @@ Private Sub ValidarCOFINSPorCST( _
                 DescricaoCSTPISCOFINS(cstNormalizado)
 
             AdicionarInformativo _
-                "COFINS - valores", "ConferÍncia dispensada", _
-                "CST " & cstNormalizado, "SEM INCID NCIA", _
-                "A base, a alÌquota e o valor da COFINS n„o foram exigidos."
+                "COFINS - valores", "Confer√™ncia dispensada", _
+                "CST " & cstNormalizado, "SEM INCID√äNCIA", _
+                "A base, a al√≠quota e o valor da COFINS n√£o foram exigidos."
 
         Case Else
 
             AdicionarResultado _
                 "COFINS - CST", "01, 07 ou 08", cstOriginal, False, _
-                "O CST da COFINS est· ausente ou ainda n„o possui regra cadastrada."
+                "O CST da COFINS est√° ausente ou ainda n√£o possui regra cadastrada."
 
     End Select
 
@@ -1107,29 +1115,29 @@ End Sub
 Private Sub AdicionarDependenciasNaoValidadas()
 
     AdicionarInformativo _
-        "CFOP", "Item localizado", "Item n„o localizado", _
-        "N√O VALIDADO", "O CFOP depende da localizaÁ„o correta do item."
+        "CFOP", "Item localizado", "Item n√£o localizado", _
+        "N√ÉO VALIDADO", "O CFOP depende da localiza√ß√£o correta do item."
 
     AdicionarInformativo _
-        "BenefÌcio fiscal - cBenef", "Item localizado", "Item n„o localizado", _
-        "N√O VALIDADO", "O benefÌcio depende da localizaÁ„o correta do item."
+        "Benef√≠cio fiscal - cBenef", "Item localizado", "Item n√£o localizado", _
+        "N√ÉO VALIDADO", "O benef√≠cio depende da localiza√ß√£o correta do item."
 
     AdicionarInformativo _
-        "ICMS", "Item localizado", "Item n„o localizado", _
-        "N√O VALIDADO", "A tributaÁ„o do ICMS n„o foi conferida."
+        "ICMS", "Item localizado", "Item n√£o localizado", _
+        "N√ÉO VALIDADO", "A tributa√ß√£o do ICMS n√£o foi conferida."
 
     AdicionarInformativo _
-        "PIS", "Item localizado", "Item n„o localizado", _
-        "N√O VALIDADO", "A tributaÁ„o do PIS n„o foi conferida."
+        "PIS", "Item localizado", "Item n√£o localizado", _
+        "N√ÉO VALIDADO", "A tributa√ß√£o do PIS n√£o foi conferida."
 
     AdicionarInformativo _
-        "COFINS", "Item localizado", "Item n„o localizado", _
-        "N√O VALIDADO", "A tributaÁ„o da COFINS n„o foi conferida."
+        "COFINS", "Item localizado", "Item n√£o localizado", _
+        "N√ÉO VALIDADO", "A tributa√ß√£o da COFINS n√£o foi conferida."
 
 End Sub
 
 '===============================================================================
-'VALIDA«’ES NUM…RICAS
+'VALIDA√á√ïES NUM√âRICAS
 '===============================================================================
 Private Sub ValidarNumeroCampo( _
     ByVal nomeCampo As String, _
@@ -1155,18 +1163,18 @@ Private Sub ValidarNumeroCampo( _
     If Not formularioValido Then
 
         observacao = _
-            "O valor informado no formul·rio est· vazio ou n„o È numÈrico."
+            "O valor informado no formul√°rio est√° vazio ou n√£o √© num√©rico."
 
     ElseIf Not xmlValido Then
 
-        observacao = "A tag est· ausente ou n„o contÈm um n˙mero v·lido."
+        observacao = "A tag est√° ausente ou n√£o cont√©m um n√∫mero v√°lido."
 
     Else
 
         resultadoCorreto = Abs(valorFormulario - valorXML) <= tolerancia
 
         If Not resultadoCorreto Then
-            observacao = "DiferenÁa encontrada: " & _
+            observacao = "Diferen√ßa encontrada: " & _
                          Format$(valorFormulario - valorXML, "0.0000")
         End If
 
@@ -1197,7 +1205,7 @@ Private Sub ValidarNumeroCalculado( _
         resultadoCorreto = False
 
         observacao = observacaoBase & _
-                     " A tag est· ausente ou n„o contÈm um n˙mero v·lido."
+                     " A tag est√° ausente ou n√£o cont√©m um n√∫mero v√°lido."
 
     Else
 
@@ -1206,7 +1214,7 @@ Private Sub ValidarNumeroCalculado( _
         If resultadoCorreto Then
             observacao = observacaoBase
         Else
-            observacao = observacaoBase & " DiferenÁa: " & _
+            observacao = observacaoBase & " Diferen√ßa: " & _
                          Format$(valorEsperado - valorXML, "0.0000")
         End If
 
@@ -1246,7 +1254,7 @@ Private Function SomarNosXML( _
 End Function
 
 '===============================================================================
-'SELE«√O E ACESSO AO XML
+'SELE√á√ÉO E ACESSO AO XML
 '===============================================================================
 Private Function SelecionarArquivoXML() As String
 
@@ -1409,7 +1417,7 @@ Private Function ObterValorControle( _
 End Function
 
 '===============================================================================
-'CONVERS√O DE N⁄MEROS
+'CONVERS√ÉO DE N√öMEROS
 '===============================================================================
 Private Function TentarConverterNumeroXML( _
     ByVal texto As String, _
@@ -1519,7 +1527,7 @@ Private Function TentarConverterNumeroFormulario( _
 End Function
 
 '===============================================================================
-'DATA DE EMISS√O
+'DATA DE EMISS√ÉO
 '===============================================================================
 Private Sub ValidarDataEmissao( _
     ByVal dataFormularioTexto As String, _
@@ -1547,12 +1555,12 @@ Private Sub ValidarDataEmissao( _
     If Not formularioValido Then
 
         resultadoCorreto = False
-        observacao = "A data informada no formul·rio est· vazia ou È inv·lida."
+        observacao = "A data informada no formul√°rio est√° vazia ou √© inv√°lida."
 
     ElseIf Not xmlValido Then
 
         resultadoCorreto = False
-        observacao = "A tag dhEmi est· ausente ou contÈm uma data inv·lida."
+        observacao = "A tag dhEmi est√° ausente ou cont√©m uma data inv√°lida."
 
     Else
 
@@ -1560,13 +1568,13 @@ Private Sub ValidarDataEmissao( _
 
         If Not resultadoCorreto Then
             observacao = _
-                "A data do formul·rio È diferente da data de emiss„o do XML."
+                "A data do formul√°rio √© diferente da data de emiss√£o do XML."
         End If
 
     End If
 
     AdicionarResultado _
-        "Data de emiss„o - dhEmi", dataFormularioTexto, _
+        "Data de emiss√£o - dhEmi", dataFormularioTexto, _
         valorXMLVisual, resultadoCorreto, observacao
 
 End Sub
@@ -1687,7 +1695,7 @@ DataInvalida:
 End Function
 
 '===============================================================================
-'COMPARA«’ES E DESCRI«’ES
+'COMPARA√á√ïES E DESCRI√á√ïES
 '===============================================================================
 Private Function NumerosNFeIguais( _
     ByVal numeroFormulario As String, _
@@ -1734,13 +1742,13 @@ Private Function DescricaoCSTPISCOFINS( _
     Select Case cstNormalizado
 
         Case "07"
-            DescricaoCSTPISCOFINS = "OperaÁ„o isenta da contribuiÁ„o."
+            DescricaoCSTPISCOFINS = "Opera√ß√£o isenta da contribui√ß√£o."
 
         Case "08"
-            DescricaoCSTPISCOFINS = "OperaÁ„o sem incidÍncia da contribuiÁ„o."
+            DescricaoCSTPISCOFINS = "Opera√ß√£o sem incid√™ncia da contribui√ß√£o."
 
         Case Else
-            DescricaoCSTPISCOFINS = "ConferÍncia dispensada."
+            DescricaoCSTPISCOFINS = "Confer√™ncia dispensada."
 
     End Select
 
@@ -1754,7 +1762,7 @@ Private Function DescricaoTipoNF(ByVal tpNF As String) As String
             DescricaoTipoNF = "0 - Entrada"
 
         Case "1"
-            DescricaoTipoNF = "1 - SaÌda"
+            DescricaoTipoNF = "1 - Sa√≠da"
 
         Case Else
             DescricaoTipoNF = tpNF
@@ -1768,10 +1776,10 @@ Private Function DescricaoAmbiente(ByVal tpAmb As String) As String
     Select Case Trim$(tpAmb)
 
         Case "1"
-            DescricaoAmbiente = "1 - ProduÁ„o"
+            DescricaoAmbiente = "1 - Produ√ß√£o"
 
         Case "2"
-            DescricaoAmbiente = "2 - HomologaÁ„o"
+            DescricaoAmbiente = "2 - Homologa√ß√£o"
 
         Case Else
             DescricaoAmbiente = tpAmb
@@ -1781,40 +1789,40 @@ Private Function DescricaoAmbiente(ByVal tpAmb As String) As String
 End Function
 
 '===============================================================================
-'NORMALIZA«√O E FORMATA«√O
+'NORMALIZA√á√ÉO E FORMATA√á√ÉO
 '===============================================================================
 Private Function NormalizarTexto(ByVal texto As String) As String
 
     texto = UCase$(Trim$(texto))
 
-    texto = Replace(texto, "¡", "A")
-    texto = Replace(texto, "¿", "A")
-    texto = Replace(texto, "√", "A")
-    texto = Replace(texto, "¬", "A")
-    texto = Replace(texto, "ƒ", "A")
+    texto = Replace(texto, "√Å", "A")
+    texto = Replace(texto, "√Ä", "A")
+    texto = Replace(texto, "√É", "A")
+    texto = Replace(texto, "√Ç", "A")
+    texto = Replace(texto, "√Ñ", "A")
 
-    texto = Replace(texto, "…", "E")
-    texto = Replace(texto, "»", "E")
-    texto = Replace(texto, " ", "E")
-    texto = Replace(texto, "À", "E")
+    texto = Replace(texto, "√â", "E")
+    texto = Replace(texto, "√à", "E")
+    texto = Replace(texto, "√ä", "E")
+    texto = Replace(texto, "√ã", "E")
 
-    texto = Replace(texto, "Õ", "I")
-    texto = Replace(texto, "Ã", "I")
-    texto = Replace(texto, "Œ", "I")
-    texto = Replace(texto, "œ", "I")
+    texto = Replace(texto, "√ç", "I")
+    texto = Replace(texto, "√å", "I")
+    texto = Replace(texto, "√é", "I")
+    texto = Replace(texto, "√è", "I")
 
-    texto = Replace(texto, "”", "O")
-    texto = Replace(texto, "“", "O")
-    texto = Replace(texto, "’", "O")
-    texto = Replace(texto, "‘", "O")
-    texto = Replace(texto, "÷", "O")
+    texto = Replace(texto, "√ì", "O")
+    texto = Replace(texto, "√í", "O")
+    texto = Replace(texto, "√ï", "O")
+    texto = Replace(texto, "√î", "O")
+    texto = Replace(texto, "√ñ", "O")
 
-    texto = Replace(texto, "⁄", "U")
-    texto = Replace(texto, "Ÿ", "U")
-    texto = Replace(texto, "€", "U")
-    texto = Replace(texto, "‹", "U")
+    texto = Replace(texto, "√ö", "U")
+    texto = Replace(texto, "√ô", "U")
+    texto = Replace(texto, "√õ", "U")
+    texto = Replace(texto, "√ú", "U")
 
-    texto = Replace(texto, "«", "C")
+    texto = Replace(texto, "√á", "C")
 
     NormalizarTexto = texto
 
@@ -1915,7 +1923,7 @@ Private Function IIfTexto( _
 End Function
 
 '===============================================================================
-'RESULTADOS E RELAT”RIO
+'RESULTADOS E RELAT√ìRIO
 '===============================================================================
 Private Sub AdicionarResultado( _
     ByVal campo As String, _
