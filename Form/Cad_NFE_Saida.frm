@@ -102,6 +102,7 @@ Private Sub CommandButton_GravarFilial_Click()
 'Verifica se existem células com o mesmo valor
 Dim vernumeronfe As Double
 Dim planilha As Worksheet
+Dim c As Range
 Set planilha = ThisWorkbook.Worksheets("Saidas Filial")
 vernumeronfe = WorksheetFunction.CountIf(planilha.Range("A:A"), TextBox_N_SaidaFilial.text)
 
@@ -117,6 +118,16 @@ If vernumeronfe > 0 Then
         TextBox_N_SaidaFilial.ForeColor = &HC0&
         Exit Sub
 End If
+
+    Set c = ThisWorkbook.Worksheets("Entradas Filial").Columns("A").Find( _
+        What:=TextBox_N_EntradaFilial.value, LookIn:=xlValues, LookAt:=xlWhole, _
+        SearchOrder:=xlByRows, SearchDirection:=xlNext, MatchCase:=False, _
+        SearchFormat:=False)
+    If c Is Nothing Then
+        MsgBox "NFe não encontrada!", vbExclamation, "Gravação de NFe"
+        LabelStatus = "NFe não encontrada..."
+        Exit Sub
+    End If
 
     'Ativar a primeira planilha
     ThisWorkbook.Worksheets("Saidas Filial").Activate
@@ -229,16 +240,10 @@ With wsEntradas
 End With
 
 
-Dim c As Range
-
 LabelStatus = "Excluindo a NFe de Entrada..."
 
-With Worksheets("Entradas Filial").Range("A:A")
-    Set c = .Find(TextBox_N_EntradaFilial.value, LookIn:=xlValues, LookAt:=xlWhole)
-
-    If Not c Is Nothing Then
-        'Exclui direto (sem confirmação)  equivalente ao seu Resize(1,13)
-        c.Resize(1, 13).Delete Shift:=xlUp
+With c
+        .Resize(1, 13).Delete Shift:=xlUp
 
         Application.CalculateFull
         ThisWorkbook.Save
@@ -310,10 +315,6 @@ With Worksheets("Entradas Filial").Range("A:A")
         'Mostra novamente o formulário
         Cad_NFE.Show
 
-    Else
-        MsgBox "NFe não encontrada!", vbExclamation, "Excluir NFe"
-        LabelStatus = "NFe não encontrada..."
-    End If
 End With
 
 Exit Sub
